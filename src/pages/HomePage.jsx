@@ -410,9 +410,9 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
                 className="group theme-card rounded-2xl overflow-hidden flex flex-col justify-between hover:border-[#6366F1] transition-colors"
               >
                 <div>
-                  <div className="h-36 overflow-hidden relative border-b theme-border bg-[#0B1120] group-hover:brightness-110 transition">
+                  <div className="h-40 overflow-hidden relative border-b theme-border bg-[#0B1120] group-hover:brightness-110 transition">
                     <ProjectPreview name={repo.name} />
-                    <div className="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#0B1120]/90 border border-[#1E293B] text-[10px] font-mono text-slate-200">
+                    <div className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#0B1120]/90 border border-[#1E293B] text-[10px] font-mono text-slate-200 hidden">
                       {repo.language}
                     </div>
                   </div>

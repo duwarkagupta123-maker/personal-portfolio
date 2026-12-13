@@ -191,7 +191,7 @@ export default function App() {
             return {
               ...item,
               stargazers_count: match.stargazers_count ?? item.stargazers_count,
-              description: match.description || item.description,
+              description: (match.description || item.description).replace(/\*\*/g, ''),
               language: match.language || item.language,
             };
           })
@@ -217,7 +217,11 @@ export default function App() {
       window.history.replaceState(null, '', sectionId ? `/#${sectionId}` : '/');
       setTimeout(() => {
         if (sectionId) {
-          document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+          const el = document.getElementById(sectionId);
+          if (el) {
+            const top = el.getBoundingClientRect().top + window.scrollY - 116;
+            window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+          }
         } else {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
