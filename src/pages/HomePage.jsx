@@ -90,14 +90,19 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
         }),
       });
 
-      if (res.ok) {
+      const data = await res.json().catch(() => ({}));
+      const isOk = res.ok && (data.success === 'true' || data.success === true);
+
+      if (isOk) {
         setFormState({ name: '', email: '', message: '' });
         onShowToast(`Sent to ${CONTACT_EMAIL}!`);
       } else {
-        onShowToast('Could not send via form — opening email client...');
-        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-          `Portfolio Inquiry from ${formState.name}`
-        )}&body=${encodeURIComponent(formState.message)}`;
+        onShowToast(data.message || 'Could not send via form — opening email app...');
+        if (!data.message?.toLowerCase().includes('activation')) {
+          window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+            `Portfolio Inquiry from ${formState.name}`
+          )}&body=${encodeURIComponent(formState.message)}`;
+        }
       }
     } catch {
       onShowToast('Network issue — opening your email app...');
