@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Maximize2, Minimize2 } from 'lucide-react';
 import { GAMES_I_PLAY } from '../data/portfolioData';
 import { EASE_EXPO, Magnetic, MaskedReveal } from '../components/MotionPrimitives';
 import NeonSnake from '../components/games/NeonSnake';
@@ -23,6 +23,41 @@ const GENRES = ['All', 'Sandbox', 'Strategy', 'Tactical FPS', 'Open World'];
 export default function GamesPage({ onBackToPortfolio, musicState }) {
   const [genreFilter, setGenreFilter] = useState('All');
   const [activeGame, setActiveGame] = useState('chess');
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const gameStageRef = useRef(null);
+
+  useEffect(() => {
+    const onFsChange = () => {
+      if (!document.fullscreenElement) {
+        setIsFullscreen(false);
+      }
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape' && isFullscreen && !document.fullscreenElement) {
+        setIsFullscreen(false);
+      }
+    };
+    document.addEventListener('fullscreenchange', onFsChange);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('fullscreenchange', onFsChange);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [isFullscreen]);
+
+  const toggleFullscreen = () => {
+    if (!isFullscreen) {
+      setIsFullscreen(true);
+      if (gameStageRef.current?.requestFullscreen) {
+        gameStageRef.current.requestFullscreen().catch(() => {});
+      }
+    } else {
+      setIsFullscreen(false);
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+  };
 
   const filteredGames =
     genreFilter === 'All'
@@ -110,7 +145,38 @@ export default function GamesPage({ onBackToPortfolio, musicState }) {
         </div>
 
         {/* Active Game Stage */}
-        <div className="theme-card rounded-3xl p-6 sm:p-10 shadow-xl">
+        <div
+          ref={gameStageRef}
+          style={isFullscreen ? { backgroundColor: 'var(--bg)' } : undefined}
+          className={
+            isFullscreen
+              ? 'fixed inset-0 z-50 p-4 sm:p-10 overflow-y-auto flex flex-col justify-between'
+              : 'theme-card rounded-3xl p-6 sm:p-10 shadow-xl'
+          }
+        >
+          <div className="flex items-center justify-between gap-4 pb-5 mb-6 border-b theme-border">
+            <div className="font-mono text-xs uppercase tracking-widest theme-accent">
+              {MINI_GAMES.find((g) => g.id === activeGame)?.label}
+            </div>
+            <button
+              onClick={toggleFullscreen}
+              className="px-3.5 py-1.5 rounded-full border theme-border text-xs font-mono theme-muted hover:text-[#0145F2] dark:hover:text-[#60A5FA] hover:border-[var(--accent)] transition flex items-center gap-1.5"
+              title={isFullscreen ? 'Exit Full Screen' : 'Full Screen'}
+            >
+              {isFullscreen ? (
+                <>
+                  <Minimize2 className="w-3.5 h-3.5" />
+                  <span>Exit Full Screen</span>
+                </>
+              ) : (
+                <>
+                  <Maximize2 className="w-3.5 h-3.5" />
+                  <span>Full Screen</span>
+                </>
+              )}
+            </button>
+          </div>
+
           <AnimatePresence mode="wait">
             <motion.div
               key={activeGame}
@@ -118,6 +184,7 @@ export default function GamesPage({ onBackToPortfolio, musicState }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.3, ease: EASE_EXPO }}
+              className="my-auto"
             >
               {activeGame === 'chess' && <ChessGame />}
               {activeGame === 'snake' && <NeonSnake />}

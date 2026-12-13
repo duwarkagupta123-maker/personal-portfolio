@@ -33,7 +33,7 @@ let audioEl = null;
 
 export function getAudioElement() {
   if (!audioEl && typeof window !== 'undefined') {
-    audioEl = new Audio(PLAYLIST[0].src);
+    audioEl = new Audio(PLAYLIST[1].src); // Default: Ocean Breeze
     audioEl.loop = true;
     audioEl.preload = 'auto';
     audioEl.volume = 0.45;

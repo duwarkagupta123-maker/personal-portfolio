@@ -32,7 +32,7 @@ export default function App() {
   const [darkMode, setDarkMode] = useState(() => localStorage.getItem('dg_dark') !== 'false');
   const [soundOn, setSoundOn] = useState(() => localStorage.getItem('dg_sound') !== 'false');
   const [musicPlaying, setMusicPlaying] = useState(false);
-  const [activeTrackIdx, setActiveTrackIdx] = useState(0);
+  const [activeTrackIdx, setActiveTrackIdx] = useState(1); // Default: Ocean Breeze
   const [musicVolume, setMusicVolume] = useState(0.45);
   const [showTop, setShowTop] = useState(false);
   const [isReturnVisit] = useState(() => Boolean(sessionStorage.getItem('dg_session_loaded')));
