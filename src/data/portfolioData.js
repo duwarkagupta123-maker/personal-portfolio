@@ -1,0 +1,250 @@
+export const GITHUB_USERNAME = 'duwarkagupta123-maker';
+export const GITHUB_URL = `https://github.com/${GITHUB_USERNAME}`;
+export const LEETCODE_USERNAME = 'duwarkagupta';
+export const LEETCODE_URL = `https://leetcode.com/u/${LEETCODE_USERNAME}/`;
+
+export const CURATED_REPOS = [
+  {
+    id: '01',
+    name: 'Risk-Umbrella',
+    title: 'Risk Umbrella',
+    year: '2026',
+    tagline: 'Disaster Coverage & Gap Simulator',
+    description:
+      'One umbrella for your stuff and your people. See what’s NOT covered — flood, theft, disability. Patch gaps, simulate double disasters, and share your family’s safety story.',
+    highlights: [
+      'Interactive policy gap detector for flood, theft & disability',
+      'Double-disaster scenario simulator',
+      'Shareable family safety story summary',
+    ],
+    language: 'JavaScript',
+    category: 'JavaScript',
+    tags: ['JavaScript', 'Simulation', 'Web App'],
+    html_url: `${GITHUB_URL}/Risk-Umbrella`,
+    image: './project1.png',
+  },
+  {
+    id: '02',
+    name: 'project-margway',
+    title: 'Margway',
+    year: '2025',
+    tagline: 'Vehicle Rental & Booking Platform',
+    description:
+      'Responsive vehicle rental platform that makes browsing, booking, and managing vehicle rentals simple and convenient. Features vehicle listings, booking, authentication, and billing.',
+    highlights: [
+      'Searchable vehicle fleet & availability listings',
+      'User authentication & booking management',
+      'Automated rental billing & checkout flow',
+    ],
+    language: 'HTML / JS',
+    category: 'Frontend',
+    tags: ['HTML5', 'CSS3', 'JavaScript', 'Auth'],
+    html_url: `${GITHUB_URL}/project-margway`,
+    image: './project2.png',
+  },
+  {
+    id: '03',
+    name: 'CodeKaro',
+    title: 'CodeKaro Judge',
+    year: '2026',
+    tagline: 'LeetCode-Style OOPS Practice Judge',
+    description:
+      'OOPS Practice — LeetCode-style coding judge engineered with Java and web technologies for structured object-oriented problem solving.',
+    highlights: [
+      'Structured Java OOPS problem sets & test cases',
+      'LeetCode-inspired split-pane coding & judge UI',
+      'Instant feedback for solution validation',
+    ],
+    language: 'Java',
+    category: 'Full-Stack',
+    tags: ['Java', 'OOPS', 'Judge System'],
+    html_url: `${GITHUB_URL}/CodeKaro`,
+    image: './project3.png',
+  },
+  {
+    id: '04',
+    name: 'veda-vigil',
+    title: 'Veda Vigil',
+    year: '2026',
+    tagline: 'Real-Time Monitoring Web App',
+    description:
+      'Client-side monitoring web application focused on low-latency state updates, clear alert hierarchy, and clean interface design.',
+    highlights: [
+      'Low-latency client-side state updates',
+      'Clean monitoring dashboard layout',
+      'Modular JavaScript architecture',
+    ],
+    language: 'JavaScript',
+    category: 'JavaScript',
+    tags: ['JavaScript', 'Monitoring', 'UI'],
+    html_url: `${GITHUB_URL}/veda-vigil`,
+    image: './project1.png',
+  },
+  {
+    id: '05',
+    name: 'finvasia-hackathon',
+    title: 'Finvasia Hackathon',
+    year: '2025',
+    tagline: 'Rapid-Prototyped FinTech Solution',
+    description:
+      'FinTech web application built under hackathon constraints with modular JavaScript, fast iteration, and practical user workflows.',
+    highlights: [
+      'Built end-to-end under hackathon time limits',
+      'Clean financial workflow & data presentation',
+      'Responsive browser-first implementation',
+    ],
+    language: 'JavaScript',
+    category: 'Hackathon',
+    tags: ['FinTech', 'Hackathon', 'JavaScript'],
+    html_url: `${GITHUB_URL}/finvasia-hackathon`,
+    image: './project2.png',
+  },
+  {
+    id: '06',
+    name: 'calculator-with-python',
+    title: 'Streamlit Calculator',
+    year: '2025',
+    tagline: 'Python & Streamlit Web Utility',
+    description:
+      'Interactive computation web app built with Python and the Streamlit library for instant, clean browser-based calculations.',
+    highlights: [
+      'Pure Python backend logic',
+      'Interactive Streamlit UI widgets',
+      'Instant calculation & clean layout',
+    ],
+    language: 'Python',
+    category: 'Python',
+    tags: ['Python', 'Streamlit', 'Tooling'],
+    html_url: `${GITHUB_URL}/calculator-with-python`,
+    image: './project3.png',
+  },
+  {
+    id: '07',
+    name: 'Movie-website-ui',
+    title: 'Cinema Stream UI',
+    year: '2025',
+    tagline: 'Editorial Movie Discovery Interface',
+    description:
+      'Dark-themed movie discovery interface with fluid grid layouts, hover previews, and responsive media cards.',
+    highlights: [
+      'Responsive media card grid',
+      'Interactive hover previews & transitions',
+      'Clean dark-first streaming aesthetic',
+    ],
+    language: 'JavaScript',
+    category: 'Frontend',
+    tags: ['UI/UX', 'JavaScript', 'Grid'],
+    html_url: `${GITHUB_URL}/Movie-website-ui`,
+    image: './project1.png',
+  },
+  {
+    id: '08',
+    name: 'FarmSphere',
+    title: 'FarmSphere',
+    year: '2025',
+    tagline: 'Agri-Tech Web Platform',
+    description:
+      'Agri-tech web platform connecting modern farming workflows with accessible browser tooling and clean information architecture.',
+    highlights: [
+      'Farmer-friendly accessible web UI',
+      'Structured agri-tech workflow tools',
+      'Responsive multi-device layout',
+    ],
+    language: 'JavaScript',
+    category: 'Full-Stack',
+    tags: ['JavaScript', 'AgriTech', 'Web'],
+    html_url: `${GITHUB_URL}/FarmSphere`,
+    image: './project2.png',
+  },
+];
+
+export const TECH_MARQUEE = [
+  'React',
+  'Framer Motion',
+  'JavaScript ES6+',
+  'TypeScript',
+  'Tailwind CSS',
+  'Node.js',
+  'Python',
+  'Java OOPS',
+  'PostgreSQL',
+  'Streamlit',
+  'Git & GitHub',
+  'REST APIs',
+];
+
+export const SKILL_GROUPS = [
+  {
+    index: '01',
+    title: 'Frontend & Motion',
+    items: ['React 18', 'Framer Motion', 'Tailwind CSS', 'Next.js', 'Responsive Systems'],
+  },
+  {
+    index: '02',
+    title: 'Languages & Backend',
+    items: ['JavaScript (ES6+)', 'TypeScript', 'Node.js & Express', 'Python (Streamlit)', 'Java (OOPS)'],
+  },
+  {
+    index: '03',
+    title: 'Data & Architecture',
+    items: ['PostgreSQL', 'MongoDB', 'Redis', 'RESTful APIs', 'State Management'],
+  },
+  {
+    index: '04',
+    title: 'Workflow & Craft',
+    items: ['Git & GitHub', 'Vite Tooling', 'Linux CLI', 'Docker Basics', 'Rapid Prototyping'],
+  },
+];
+
+export const GAMES_I_PLAY = [
+  {
+    index: '01',
+    title: 'Roblox',
+    genre: 'Sandbox',
+    platform: 'PC / Mobile',
+    status: 'Active Rotation',
+    role: 'Player & Explorer',
+    hours: 'Custom Experiences',
+    note: 'Jumping into obbies, tycoons, and multiplayer experiences with friends.',
+  },
+  {
+    index: '02',
+    title: 'Chess.com',
+    genre: 'Strategy',
+    platform: 'Web / Mobile',
+    status: 'Daily Blitz',
+    role: 'Tactical Openings',
+    hours: '5+0 Blitz',
+    note: 'Fast 5-minute tactical games between debugging sessions.',
+  },
+  {
+    index: '03',
+    title: 'Counter-Strike 2',
+    genre: 'Tactical FPS',
+    platform: 'PC',
+    status: 'Rotation',
+    role: 'Rifler',
+    hours: 'Premier Mode',
+    note: 'Pure aim duels, Mirage & Dust2 executes, and tight team economy calls.',
+  },
+  {
+    index: '04',
+    title: 'GTA V / Online',
+    genre: 'Open World',
+    platform: 'PC',
+    status: 'Weekend Squad',
+    role: 'Heist Driver',
+    hours: 'Co-op Heists',
+    note: 'Cayo Perico runs, custom stunt races, and cruising Los Santos after shipping code.',
+  },
+  {
+    index: '05',
+    title: 'Minecraft',
+    genre: 'Sandbox',
+    platform: 'PC',
+    status: 'Chill Sessions',
+    role: 'Builder & Redstone',
+    hours: 'Survival SMP',
+    note: 'Automated redstone contraptions, clean architecture, and late-night world building.',
+  },
+];

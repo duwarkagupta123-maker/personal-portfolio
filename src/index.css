@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Blue Color Palette Theme
+   Light Mode: Canvas Cloud (#EDF1F5) + Electric Blue (#0145F2)
+   Dark Mode:  Deep Cobalt (#071330) + Electric Blue (#3B82F6 / #60A5FA)
+   ========================================================================== */
+:root {
+  --bg: #edf1f5;
+  --bg-elevated: rgba(255, 255, 255, 0.88);
+  --bg-card: rgba(255, 255, 255, 0.84);
+  --text: #0b1221;
+  --muted: #475569;
+  --border: rgba(1, 69, 242, 0.16);
+  --accent: #0145f2;
+  --accent-hover: #0036c7;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(1, 69, 242, 0.12);
+}
+
+.dark {
+  --bg: #071330;
+  --bg-elevated: rgba(10, 25, 62, 0.84);
+  --bg-card: rgba(12, 30, 74, 0.68);
+  --text: #edf1f5;
+  --muted: #bfdbfe;
+  --border: rgba(96, 165, 250, 0.22);
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(59, 130, 246, 0.18);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+}
+
+.theme-surface {
+  background-color: var(--bg-elevated);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+}
+
+.theme-card {
+  background-color: var(--bg-card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+}
+
+.theme-border {
+  border-color: var(--border);
+}
+
+.theme-muted {
+  color: var(--muted);
+}
+
+.theme-accent {
+  color: var(--accent);
+}
+
+.theme-accent-bg {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.theme-accent-bg:hover {
+  background-color: var(--accent-hover);
+}
+
+.theme-accent-soft {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 30s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.arcade-canvas {
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+/* ==========================================================================
+   Varied Editorial Text Highlights (Curvy, Zigzag, Marker, Arc)
+   ========================================================================== */
+.hl-curvy {
+  text-decoration: underline wavy var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.hl-zigzag {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 12 6'%3E%3Cpath d='M0 5 L3 1 L6 5 L9 1 L12 5' fill='none' stroke='%230145F2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: left bottom;
+  background-size: 12px 6px;
+  padding-bottom: 5px;
+}
+
+.dark .hl-zigzag {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 12 6'%3E%3Cpath d='M0 5 L3 1 L6 5 L9 1 L12 5' fill='none' stroke='%2360A5FA' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.hl-arc {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M2 8 Q 50 1 98 7' fill='none' stroke='%230145F2' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 100% 7px;
+  padding-bottom: 5px;
+}
+
+.dark .hl-arc {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M2 8 Q 50 1 98 7' fill='none' stroke='%2360A5FA' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.hl-marker {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  padding: 2px 7px;
+  border-radius: 5px;
+}
