@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUp, Code2, Github } from 'lucide-react';
-import { CURATED_REPOS, GITHUB_URL, GITHUB_USERNAME, LEETCODE_URL } from './data/portfolioData';
+import { ArrowUp, Code2, Github, Mail } from 'lucide-react';
+import { CONTACT_EMAIL, CURATED_REPOS, GITHUB_URL, GITHUB_USERNAME, LEETCODE_URL } from './data/portfolioData';
 import { getAudioElement, PLAYLIST } from './utils/musicPlayer';
 import Navbar from './components/Navbar';
 import CommandPalette from './components/CommandPalette';
@@ -308,6 +308,13 @@ export default function App() {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono theme-muted">
           <p>© {new Date().getFullYear()} Duwarka Gupta · Built with React &amp; Framer Motion</p>
           <div className="flex items-center gap-6">
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="hover:text-[#6366F1] transition flex items-center gap-1.5"
+            >
+              <Mail className="w-3.5 h-3.5" />
+              <span>Email</span>
+            </a>
             <a
               href={GITHUB_URL}
               target="_blank"

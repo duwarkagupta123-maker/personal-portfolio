@@ -2,6 +2,7 @@ export const GITHUB_USERNAME = 'duwarkagupta123-maker';
 export const GITHUB_URL = `https://github.com/${GITHUB_USERNAME}`;
 export const LEETCODE_USERNAME = 'duwarkagupta';
 export const LEETCODE_URL = `https://leetcode.com/u/${LEETCODE_USERNAME}/`;
+export const CONTACT_EMAIL = 'duwarkagupta123@gmail.com';
 
 export const CURATED_REPOS = [
   {

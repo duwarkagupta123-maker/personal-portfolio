@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Search } from 'lucide-react';
-import { GITHUB_URL, LEETCODE_URL } from '../data/portfolioData';
+import { CONTACT_EMAIL, GITHUB_URL, LEETCODE_URL } from '../data/portfolioData';
 import { EASE_EXPO } from './MotionPrimitives';
 
 export default function CommandPalette({ open, onClose, onNavigate, onToggleTheme }) {
@@ -23,6 +23,13 @@ export default function CommandPalette({ open, onClose, onNavigate, onToggleThem
     { label: 'Contact & Inquiries', tag: 'Section', run: () => onNavigate('portfolio', 'contact') },
     { label: 'Open Games & Play Zone', tag: 'Arcade', run: () => onNavigate('arcade') },
     { label: 'Toggle Light / Dark Mode', tag: 'Theme', run: onToggleTheme },
+    {
+      label: `Email ${CONTACT_EMAIL}`,
+      tag: 'Mail',
+      run: () => {
+        window.location.href = `mailto:${CONTACT_EMAIL}`;
+      },
+    },
     {
       label: 'Open GitHub (@duwarkagupta123-maker)',
       tag: 'External',

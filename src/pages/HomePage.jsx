@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowUpRight, Code2, Copy, Gamepad2, Github, Layers, Sparkles, Terminal } from 'lucide-react';
+import { ArrowUpRight, Code2, Copy, Gamepad2, Github, Layers, Mail, Sparkles, Terminal } from 'lucide-react';
 import {
+  CONTACT_EMAIL,
   GITHUB_URL,
   GITHUB_USERNAME,
   LEETCODE_URL,
@@ -24,6 +25,7 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
   const [projectFilter, setProjectFilter] = useState('All');
   const [activePhoto, setActivePhoto] = useState(0);
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
+  const [sending, setSending] = useState(false);
   const [istTime, setIstTime] = useState(() =>
     new Date().toLocaleTimeString('en-IN', {
       timeZone: 'Asia/Kolkata',
@@ -64,14 +66,47 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
   const filteredRepos =
     projectFilter === 'All' ? repos : repos.filter((r) => r.category === projectFilter);
 
-  const handleContactSubmit = (e) => {
+  const handleContactSubmit = async (e) => {
     e.preventDefault();
     if (!formState.name.trim() || !formState.email.trim() || !formState.message.trim()) {
       onShowToast('Please complete all fields.');
       return;
     }
-    setFormState({ name: '', email: '', message: '' });
-    onShowToast('Inquiry sent — thank you!');
+
+    setSending(true);
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: formState.name,
+          email: formState.email,
+          message: formState.message,
+          _subject: `Portfolio Inquiry from ${formState.name}`,
+          _captcha: 'false',
+        }),
+      });
+
+      if (res.ok) {
+        setFormState({ name: '', email: '', message: '' });
+        onShowToast(`Sent to ${CONTACT_EMAIL}!`);
+      } else {
+        onShowToast('Could not send via form — opening email client...');
+        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+          `Portfolio Inquiry from ${formState.name}`
+        )}&body=${encodeURIComponent(formState.message)}`;
+      }
+    } catch {
+      onShowToast('Network issue — opening your email app...');
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+        `Portfolio Inquiry from ${formState.name}`
+      )}&body=${encodeURIComponent(formState.message)}`;
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -532,7 +567,24 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
             </div>
 
             <div className="space-y-3 font-mono text-xs">
-              <div className="flex items-center justify-between p-4 rounded-2xl border theme-border hover:border-[#6366F1] transition text-slate-800 dark:text-slate-200">
+              <div className="flex items-center justify-between p-4 rounded-2xl border theme-border hover:border-[var(--accent)] transition">
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="flex items-center gap-2.5 hover:underline truncate"
+                >
+                  <Mail className="w-4 h-4 theme-accent shrink-0" />
+                  <span className="truncate">{CONTACT_EMAIL}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => copyText(CONTACT_EMAIL, 'Email')}
+                  className="p-1.5 rounded-lg hover:bg-[var(--accent-soft)] theme-muted hover:text-[var(--accent)] transition shrink-0"
+                  title="Copy Email"
+                >
+                  <Copy className="w-3.5 h-3.5" />
+                </button>
+              </div>
+              <div className="flex items-center justify-between p-4 rounded-2xl border theme-border hover:border-[var(--accent)] transition">
                 <a
                   href={GITHUB_URL}
                   target="_blank"
@@ -585,10 +637,12 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
                 </label>
                 <input
                   type="text"
-                  placeholder="Jane Doe"
+                  name="name"
+                  required
+                  placeholder="Your Name"
                   value={formState.name}
                   onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                  className="w-full py-3 px-4 rounded-xl bg-white/80 dark:bg-[#0B1120] border theme-border focus:border-[#6366F1] focus:outline-none text-sm text-slate-900 dark:text-white"
+                  className="w-full py-3 px-4 rounded-xl bg-white/80 dark:bg-[#0B1120] border theme-border focus:border-[var(--accent)] focus:outline-none text-sm text-slate-900 dark:text-white"
                 />
               </div>
               <div>
@@ -597,10 +651,12 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
                 </label>
                 <input
                   type="email"
-                  placeholder="jane@studio.com"
+                  name="email"
+                  required
+                  placeholder="you@example.com"
                   value={formState.email}
                   onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                  className="w-full py-3 px-4 rounded-xl bg-white/80 dark:bg-[#0B1120] border theme-border focus:border-[#6366F1] focus:outline-none text-sm text-slate-900 dark:text-white"
+                  className="w-full py-3 px-4 rounded-xl bg-white/80 dark:bg-[#0B1120] border theme-border focus:border-[var(--accent)] focus:outline-none text-sm text-slate-900 dark:text-white"
                 />
               </div>
             </div>
@@ -610,21 +666,24 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
                 Project or Message
               </label>
               <textarea
+                name="message"
+                required
                 rows={4}
                 placeholder="Tell me about your timeline, goals, or idea..."
                 value={formState.message}
                 onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                className="w-full py-3 px-4 rounded-xl bg-white/80 dark:bg-[#0B1120] border theme-border focus:border-[#6366F1] focus:outline-none text-sm text-slate-900 dark:text-white resize-none"
+                className="w-full py-3 px-4 rounded-xl bg-white/80 dark:bg-[#0B1120] border theme-border focus:border-[var(--accent)] focus:outline-none text-sm text-slate-900 dark:text-white resize-none"
               />
             </div>
 
             <Magnetic>
               <button
                 type="submit"
+                disabled={sending}
                 data-cursor="SEND"
-                className="px-8 py-3.5 rounded-full theme-accent-bg font-semibold text-sm transition flex items-center gap-2"
+                className="px-8 py-3.5 rounded-full theme-accent-bg font-semibold text-sm transition flex items-center gap-2 disabled:opacity-60"
               >
-                <span>Send Inquiry</span>
+                <span>{sending ? 'Sending...' : 'Send Inquiry'}</span>
                 <ArrowUpRight className="w-4 h-4" />
               </button>
             </Magnetic>
