@@ -24,7 +24,6 @@ const PHOTOS = [
 export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
   const [projectFilter, setProjectFilter] = useState('All');
   const [activePhoto, setActivePhoto] = useState(0);
-  const [formState, setFormState] = useState({ name: '', email: '', message: '' });
   const [istTime, setIstTime] = useState(() =>
     new Date().toLocaleTimeString('en-IN', {
       timeZone: 'Asia/Kolkata',
@@ -65,32 +64,11 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
   const filteredRepos =
     projectFilter === 'All' ? repos : repos.filter((r) => r.category === projectFilter);
 
-  const handleContactSubmit = (e) => {
-    e.preventDefault();
-    if (!formState.name.trim() || !formState.email.trim() || !formState.message.trim()) {
-      onShowToast('Please complete all fields.');
-      return;
-    }
-
-    const subject = `Portfolio Inquiry from ${formState.name}`;
-    const body = `Name: ${formState.name}\nEmail: ${formState.email}\n\nMessage:\n${formState.message}`;
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
-    onShowToast(`Opening email to ${CONTACT_EMAIL}...`);
-  };
-
-  const openInGmail = () => {
-    if (!formState.name.trim() || !formState.email.trim() || !formState.message.trim()) {
-      onShowToast('Please fill out the form first.');
-      return;
-    }
-    const subject = `Portfolio Inquiry from ${formState.name}`;
-    const body = `Name: ${formState.name}\nEmail: ${formState.email}\n\nMessage:\n${formState.message}`;
+  const openGmailDirect = () => {
     window.open(
       `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
         CONTACT_EMAIL
-      )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+      )}&su=${encodeURIComponent('Hello Duwarka — Portfolio Inquiry')}`,
       '_blank',
       'noopener,noreferrer'
     );
@@ -536,155 +514,110 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
         </motion.button>
       </section>
 
-      {/* --- CONTACT SECTION --- */}
+      {/* --- CONTACT SECTION (DIRECT 1-CLICK ACTIONS) --- */}
       <section id="contact" className="px-4 sm:px-8 max-w-7xl mx-auto py-12">
-        <div className="theme-card rounded-3xl p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-5 space-y-5">
+        <div className="theme-card rounded-3xl p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-6 space-y-5">
             <div>
-              <span className="font-mono text-xs uppercase tracking-widest text-[#818CF8]">
-                04 — Inquiries
+              <span className="font-mono text-xs uppercase tracking-widest theme-accent">
+                04 — Connect
               </span>
               <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mt-1.5">
                 Let&apos;s work{' '}
-                <span className="font-serif italic font-normal text-[#4F46E5] dark:text-[#818CF8]">together.</span>
+                <span className="font-serif italic font-normal theme-accent">together.</span>
               </h2>
               <p className="text-sm sm:text-base theme-muted mt-2.5 leading-relaxed">
-                Whether you have an internship opportunity, hackathon idea, or freelance project, feel free to reach out directly.
+                Whether you have an internship opportunity, hackathon idea, or freelance project, reach out directly in one click.
               </p>
             </div>
 
-            <div className="space-y-3 font-mono text-xs">
-              <div className="flex items-center justify-between p-4 rounded-2xl border theme-border hover:border-[var(--accent)] transition">
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="flex items-center gap-2.5 hover:underline truncate"
-                >
-                  <Mail className="w-4 h-4 theme-accent shrink-0" />
-                  <span className="truncate">{CONTACT_EMAIL}</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => copyText(CONTACT_EMAIL, 'Email')}
-                  className="p-1.5 rounded-lg hover:bg-[var(--accent-soft)] theme-muted hover:text-[var(--accent)] transition shrink-0"
-                  title="Copy Email"
-                >
-                  <Copy className="w-3.5 h-3.5" />
-                </button>
-              </div>
-              <div className="flex items-center justify-between p-4 rounded-2xl border theme-border hover:border-[var(--accent)] transition">
-                <a
-                  href={GITHUB_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-2.5 hover:underline"
-                >
-                  <Github className="w-4 h-4 text-[#4F46E5] dark:text-[#818CF8]" />
-                  <span>github.com/{GITHUB_USERNAME}</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => copyText(GITHUB_URL, 'GitHub URL')}
-                  className="p-1.5 rounded-lg hover:bg-[#6366F1]/15 theme-muted hover:text-[#6366F1] transition"
-                  title="Copy GitHub URL"
-                >
-                  <Copy className="w-3.5 h-3.5" />
-                </button>
-              </div>
-              <div className="flex items-center justify-between p-4 rounded-2xl border theme-border hover:border-[#6366F1] transition text-slate-800 dark:text-slate-200">
-                <a
-                  href={LEETCODE_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-2.5 hover:underline"
-                >
-                  <Code2 className="w-4 h-4 text-[#4F46E5] dark:text-[#818CF8]" />
-                  <span>leetcode.com/u/{LEETCODE_USERNAME}</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => copyText(LEETCODE_URL, 'LeetCode URL')}
-                  className="p-1.5 rounded-lg hover:bg-[#6366F1]/15 theme-muted hover:text-[#6366F1] transition"
-                  title="Copy LeetCode URL"
-                >
-                  <Copy className="w-3.5 h-3.5" />
-                </button>
-              </div>
-              <div className="p-4 rounded-2xl border theme-border flex items-center justify-between">
-                <span className="theme-muted">Status</span>
-                <span className="text-emerald-600 dark:text-emerald-400 font-semibold">Open for Collabs</span>
-              </div>
-            </div>
-          </div>
-
-          <form onSubmit={handleContactSubmit} className="lg:col-span-7 space-y-5">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div>
-                <label className="block font-mono text-[11px] uppercase tracking-widest theme-muted mb-2">
-                  Your Name
-                </label>
-                <input
-                  type="text"
-                  name="name"
-                  required
-                  placeholder="Your Name"
-                  value={formState.name}
-                  onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                  className="w-full py-3 px-4 rounded-xl bg-white/80 dark:bg-[#0B1120] border theme-border focus:border-[var(--accent)] focus:outline-none text-sm text-slate-900 dark:text-white"
-                />
-              </div>
-              <div>
-                <label className="block font-mono text-[11px] uppercase tracking-widest theme-muted mb-2">
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  name="email"
-                  required
-                  placeholder="you@example.com"
-                  value={formState.email}
-                  onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                  className="w-full py-3 px-4 rounded-xl bg-white/80 dark:bg-[#0B1120] border theme-border focus:border-[var(--accent)] focus:outline-none text-sm text-slate-900 dark:text-white"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block font-mono text-[11px] uppercase tracking-widest theme-muted mb-2">
-                Project or Message
-              </label>
-              <textarea
-                name="message"
-                required
-                rows={4}
-                placeholder="Tell me about your timeline, goals, or idea..."
-                value={formState.message}
-                onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                className="w-full py-3 px-4 rounded-xl bg-white/80 dark:bg-[#0B1120] border theme-border focus:border-[var(--accent)] focus:outline-none text-sm text-slate-900 dark:text-white resize-none"
-              />
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <Magnetic>
                 <button
-                  type="submit"
+                  type="button"
+                  onClick={openGmailDirect}
                   data-cursor="SEND"
-                  className="px-8 py-3.5 rounded-full theme-accent-bg font-semibold text-sm transition flex items-center gap-2"
+                  className="px-7 py-3.5 rounded-full theme-accent-bg font-semibold text-sm transition flex items-center gap-2 shadow-lg"
                 >
-                  <span>Send Inquiry</span>
+                  <Mail className="w-4 h-4" />
+                  <span>Message on Gmail</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </button>
               </Magnetic>
 
-              <button
-                type="button"
-                onClick={openInGmail}
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
                 className="px-6 py-3.5 rounded-full border theme-border text-sm font-medium hover:border-[var(--accent)] transition flex items-center gap-2"
               >
-                <Mail className="w-4 h-4 theme-accent" />
-                <span>Send via Gmail</span>
+                <span>Open Mail App</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6 space-y-3 font-mono text-xs">
+            <div className="flex items-center justify-between p-4 rounded-2xl border theme-border hover:border-[var(--accent)] transition">
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="flex items-center gap-2.5 hover:underline truncate"
+              >
+                <Mail className="w-4 h-4 theme-accent shrink-0" />
+                <span className="truncate">{CONTACT_EMAIL}</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => copyText(CONTACT_EMAIL, 'Email')}
+                className="p-1.5 rounded-lg hover:bg-[var(--accent-soft)] theme-muted hover:text-[var(--accent)] transition shrink-0"
+                title="Copy Email"
+              >
+                <Copy className="w-3.5 h-3.5" />
               </button>
             </div>
-          </form>
+
+            <div className="flex items-center justify-between p-4 rounded-2xl border theme-border hover:border-[var(--accent)] transition">
+              <a
+                href={GITHUB_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2.5 hover:underline truncate"
+              >
+                <Github className="w-4 h-4 theme-accent shrink-0" />
+                <span className="truncate">github.com/{GITHUB_USERNAME}</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => copyText(GITHUB_URL, 'GitHub URL')}
+                className="p-1.5 rounded-lg hover:bg-[var(--accent-soft)] theme-muted hover:text-[var(--accent)] transition shrink-0"
+                title="Copy GitHub URL"
+              >
+                <Copy className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between p-4 rounded-2xl border theme-border hover:border-[var(--accent)] transition">
+              <a
+                href={LEETCODE_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2.5 hover:underline truncate"
+              >
+                <Code2 className="w-4 h-4 theme-accent shrink-0" />
+                <span className="truncate">leetcode.com/u/{LEETCODE_USERNAME}</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => copyText(LEETCODE_URL, 'LeetCode URL')}
+                className="p-1.5 rounded-lg hover:bg-[var(--accent-soft)] theme-muted hover:text-[var(--accent)] transition shrink-0"
+                title="Copy LeetCode URL"
+              >
+                <Copy className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            <div className="p-4 rounded-2xl border theme-border flex items-center justify-between">
+              <span className="theme-muted">Status · IST {istTime}</span>
+              <span className="text-emerald-600 dark:text-emerald-400 font-semibold">Open for Collabs</span>
+            </div>
+          </div>
         </div>
       </section>
     </motion.main>
