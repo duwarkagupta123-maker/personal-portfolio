@@ -151,7 +151,7 @@ export default function ChessGame() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Chessboard */}
         <div className="lg:col-span-7 flex justify-center">
-          <div className="w-full max-w-[420px] aspect-square rounded-2xl overflow-hidden border-2 theme-border shadow-xl grid grid-cols-8 grid-rows-8 select-none">
+          <div className="w-full max-w-[340px] sm:max-w-[420px] aspect-square rounded-2xl overflow-hidden border-2 theme-border shadow-xl grid grid-cols-8 grid-rows-8 select-none">
             {RANKS.map((rank, rIdx) =>
               FILES.map((file, cIdx) => {
                 const sq = `${file}${rank}`;
@@ -167,7 +167,7 @@ export default function ChessGame() {
                   <button
                     key={sq}
                     onClick={() => handleSquareClick(sq)}
-                    className={`relative flex items-center justify-center text-2xl sm:text-3xl transition-colors ${
+                    className={`relative flex items-center justify-center text-xl sm:text-3xl transition-colors ${
                       isKingInCheck
                         ? 'bg-rose-500/80'
                         : isSelected

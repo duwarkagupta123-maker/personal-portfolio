@@ -84,21 +84,21 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
     >
       {/* --- HERO SECTION --- */}
       <section ref={heroRef} id="home" className="px-4 sm:px-8 max-w-7xl mx-auto pb-12">
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b theme-border font-mono text-[11px] uppercase tracking-widest theme-muted">
-          <div className="flex items-center gap-2.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 pb-5 border-b theme-border font-mono text-[10px] sm:text-[11px] uppercase tracking-widest theme-muted">
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
             <span>Open to Internships, Hackathons &amp; Collabs</span>
           </div>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 sm:gap-6">
             <span>IST · {istTime}</span>
-            <span>GitHub / @{GITHUB_USERNAME}</span>
-            <span>{ghStats.public_repos} Public Repos</span>
+            <span>@{GITHUB_USERNAME}</span>
+            <span>{ghStats.public_repos} Repos</span>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6 sm:pt-8 items-center">
           <div className="lg:col-span-7 space-y-5">
-            <h1 className="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-bold tracking-[-0.035em] leading-[1.02] text-slate-900 dark:text-[#FDF8F0]">
+            <h1 className="font-display text-[2.15rem] sm:text-5xl lg:text-[4.25rem] font-bold tracking-[-0.035em] leading-[1.04] text-slate-900 dark:text-[#FDF8F0]">
               <MaskedReveal immediate delay={0.05}>Building thoughtful</MaskedReveal>
               <MaskedReveal immediate delay={0.14}>
                 <span className="font-serif italic font-normal theme-accent pr-3">
@@ -173,23 +173,23 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
             </motion.div>
 
             {/* Quick Metrics Strip */}
-            <div className="grid grid-cols-3 gap-3 pt-2 max-w-lg">
-              <div className="theme-card rounded-2xl p-3.5">
-                <div className="font-display text-2xl font-bold text-[#4F46E5] dark:text-[#818CF8]">{ghStats.public_repos}+</div>
-                <div className="font-mono text-[10px] uppercase tracking-wider theme-muted mt-0.5">
-                  GitHub Repos
+            <div className="grid grid-cols-3 gap-2.5 sm:gap-3 pt-2 max-w-lg text-center sm:text-left">
+              <div className="theme-card rounded-2xl p-3 sm:p-3.5">
+                <div className="font-display text-xl sm:text-2xl font-bold text-[#4F46E5] dark:text-[#818CF8]">{ghStats.public_repos}+</div>
+                <div className="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider theme-muted mt-0.5">
+                  Repos
                 </div>
               </div>
-              <div className="theme-card rounded-2xl p-3.5">
-                <div className="font-display text-2xl font-bold text-slate-900 dark:text-white">4+</div>
-                <div className="font-mono text-[10px] uppercase tracking-wider theme-muted mt-0.5">
-                  Tech Stacks
+              <div className="theme-card rounded-2xl p-3 sm:p-3.5">
+                <div className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">4+</div>
+                <div className="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider theme-muted mt-0.5">
+                  Stacks
                 </div>
               </div>
-              <div className="theme-card rounded-2xl p-3.5">
-                <div className="font-display text-2xl font-bold text-emerald-600 dark:text-emerald-400">4</div>
-                <div className="font-mono text-[10px] uppercase tracking-wider theme-muted mt-0.5">
-                  Playable Games
+              <div className="theme-card rounded-2xl p-3 sm:p-3.5">
+                <div className="font-display text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400">5</div>
+                <div className="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider theme-muted mt-0.5">
+                  Games
                 </div>
               </div>
             </div>
@@ -369,7 +369,7 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
             </button>
           </div>
 
-          <div className="flex flex-wrap gap-1.5 p-1 rounded-full theme-card">
+          <div className="flex flex-wrap gap-1.5 p-1.5 rounded-2xl sm:rounded-full theme-card">
             {CATEGORIES.map((cat) => {
               const active = projectFilter === cat;
               return (

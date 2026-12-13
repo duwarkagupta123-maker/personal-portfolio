@@ -159,12 +159,12 @@ export default function NeonSnake() {
 
   return (
     <div className="flex flex-col lg:flex-row items-center gap-8 justify-between">
-      <div className="relative">
+      <div className="relative w-full max-w-[324px] mx-auto">
         <canvas
           ref={canvasRef}
           width={SIZE}
           height={SIZE}
-          className="rounded-2xl border border-violet-500/30 arcade-canvas max-w-full"
+          className="w-full aspect-square rounded-2xl border border-violet-500/30 arcade-canvas"
         />
         {status !== 'playing' && (
           <div className="absolute inset-0 bg-black/70 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center p-6 text-center">

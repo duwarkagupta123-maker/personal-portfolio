@@ -87,7 +87,7 @@ export default function ProjectsPage({ repos, onBackToPortfolio }) {
           />
         </div>
 
-        <div className="flex flex-wrap gap-1.5 p-1 rounded-full theme-card">
+        <div className="flex flex-wrap gap-1.5 p-1.5 rounded-2xl sm:rounded-full theme-card">
           {CATEGORIES.map((cat) => {
             const active = filter === cat;
             return (
@@ -227,7 +227,7 @@ export default function ProjectsPage({ repos, onBackToPortfolio }) {
               exit={{ opacity: 0, scale: 0.95, y: 12 }}
               transition={{ duration: 0.25, ease: EASE_EXPO }}
               onClick={(e) => e.stopPropagation()}
-              className="theme-card rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl"
+              className="theme-card rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
             >
               <div className="h-52 relative overflow-hidden border-b theme-border">
                 <ProjectPreview name={selectedRepo.name} />

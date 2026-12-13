@@ -29,13 +29,13 @@ export default function MusicSection({
 
       <div className="theme-card rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         {/* Now Playing Controls */}
-        <div className="lg:col-span-6 flex items-center gap-5">
+        <div className="lg:col-span-6 flex flex-wrap sm:flex-nowrap items-center gap-4 sm:gap-5">
           <motion.div
             animate={{ rotate: playing ? 360 : 0 }}
             transition={{ duration: 4, repeat: playing ? Infinity : 0, ease: 'linear' }}
-            className="w-16 h-16 rounded-2xl theme-accent-bg flex items-center justify-center shrink-0 shadow-lg"
+            className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl theme-accent-bg flex items-center justify-center shrink-0 shadow-lg"
           >
-            <Disc3 className="w-8 h-8" />
+            <Disc3 className="w-7 h-7 sm:w-8 sm:h-8" />
           </motion.div>
 
           <div className="min-w-0 flex-1 space-y-1">

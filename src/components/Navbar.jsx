@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Gamepad2, Moon, Search, Sun, Volume2, VolumeX } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Gamepad2, Menu, Moon, Search, Sun, Volume2, VolumeX, X } from 'lucide-react';
 import { Magnetic } from './MotionPrimitives';
 import { playUiClick } from '../utils/sound';
 
 export default function Navbar({ page, darkMode, soundOn, onToggleSound, onToggleTheme, onOpenCmd, onNavigate }) {
   const [hoveredNav, setHoveredNav] = useState(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const navLinks = [
     { id: 'home', label: 'Home' },
@@ -120,7 +121,7 @@ export default function Navbar({ page, darkMode, soundOn, onToggleSound, onToggl
 
           <button
             onClick={onOpenCmd}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border theme-border text-[11px] font-mono theme-muted hover:border-[#6366F1] transition"
+            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full border theme-border text-[11px] font-mono theme-muted hover:border-[#6366F1] transition"
             title="Command Palette"
           >
             <Search className="w-3 h-3" />
@@ -150,8 +151,64 @@ export default function Navbar({ page, darkMode, soundOn, onToggleSound, onToggl
           >
             {darkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
           </button>
+
+          <button
+            onClick={() => setMobileOpen((o) => !o)}
+            className="md:hidden p-2 rounded-full border theme-border theme-muted hover:border-[#6366F1] transition"
+            aria-label="Toggle mobile menu"
+          >
+            {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
         </div>
       </nav>
+
+      {/* Mobile Navigation Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.98 }}
+            transition={{ duration: 0.2 }}
+            className="md:hidden max-w-5xl mx-auto mt-2.5 theme-surface rounded-3xl p-4 shadow-xl grid grid-cols-2 gap-2 font-mono text-xs uppercase tracking-wider"
+          >
+            {navLinks.map((link) => {
+              const isProjects = link.id === 'projects';
+              const isActive = isProjects && page === 'projects';
+              return (
+                <button
+                  key={link.id}
+                  onClick={() => {
+                    playUiClick(soundOn);
+                    setMobileOpen(false);
+                    isProjects ? onNavigate('projects') : onNavigate('portfolio', link.id);
+                  }}
+                  style={isActive ? { backgroundColor: 'var(--accent)', color: 'var(--accent-contrast)' } : undefined}
+                  className={`py-3 px-4 rounded-2xl border theme-border text-left transition ${
+                    isActive ? 'font-semibold' : 'theme-muted hover:opacity-100'
+                  }`}
+                >
+                  {link.label}
+                </button>
+              );
+            })}
+            <button
+              onClick={() => {
+                playUiClick(soundOn);
+                setMobileOpen(false);
+                onNavigate('arcade');
+              }}
+              style={page === 'arcade' ? { backgroundColor: 'var(--accent)', color: 'var(--accent-contrast)' } : undefined}
+              className={`py-3 px-4 rounded-2xl border theme-border text-left flex items-center gap-2 transition ${
+                page === 'arcade' ? 'font-semibold' : 'theme-accent'
+              }`}
+            >
+              <Gamepad2 className="w-3.5 h-3.5" />
+              <span>Arcade</span>
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.header>
   );
 }

@@ -196,7 +196,7 @@ export function Preloader({ onComplete }) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.06, ease: EASE_EXPO }}
-          className="font-display text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight leading-none"
+          className="font-display text-4xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight leading-none"
         >
           DUWARKA <span className="font-serif italic font-normal theme-accent">Gupta</span>
         </motion.h1>
