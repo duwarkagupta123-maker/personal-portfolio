@@ -25,7 +25,6 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
   const [projectFilter, setProjectFilter] = useState('All');
   const [activePhoto, setActivePhoto] = useState(0);
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
-  const [sending, setSending] = useState(false);
   const [istTime, setIstTime] = useState(() =>
     new Date().toLocaleTimeString('en-IN', {
       timeZone: 'Asia/Kolkata',
@@ -66,52 +65,35 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
   const filteredRepos =
     projectFilter === 'All' ? repos : repos.filter((r) => r.category === projectFilter);
 
-  const handleContactSubmit = async (e) => {
+  const handleContactSubmit = (e) => {
     e.preventDefault();
     if (!formState.name.trim() || !formState.email.trim() || !formState.message.trim()) {
       onShowToast('Please complete all fields.');
       return;
     }
 
-    setSending(true);
-    try {
-      const res = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name: formState.name,
-          email: formState.email,
-          message: formState.message,
-          _subject: `Portfolio Inquiry from ${formState.name}`,
-          _captcha: 'false',
-        }),
-      });
+    const subject = `Portfolio Inquiry from ${formState.name}`;
+    const body = `Name: ${formState.name}\nEmail: ${formState.email}\n\nMessage:\n${formState.message}`;
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+    onShowToast(`Opening email to ${CONTACT_EMAIL}...`);
+  };
 
-      const data = await res.json().catch(() => ({}));
-      const isOk = res.ok && (data.success === 'true' || data.success === true);
-
-      if (isOk) {
-        setFormState({ name: '', email: '', message: '' });
-        onShowToast(`Sent to ${CONTACT_EMAIL}!`);
-      } else {
-        onShowToast(data.message || 'Could not send via form — opening email app...');
-        if (!data.message?.toLowerCase().includes('activation')) {
-          window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-            `Portfolio Inquiry from ${formState.name}`
-          )}&body=${encodeURIComponent(formState.message)}`;
-        }
-      }
-    } catch {
-      onShowToast('Network issue — opening your email app...');
-      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-        `Portfolio Inquiry from ${formState.name}`
-      )}&body=${encodeURIComponent(formState.message)}`;
-    } finally {
-      setSending(false);
+  const openInGmail = () => {
+    if (!formState.name.trim() || !formState.email.trim() || !formState.message.trim()) {
+      onShowToast('Please fill out the form first.');
+      return;
     }
+    const subject = `Portfolio Inquiry from ${formState.name}`;
+    const body = `Name: ${formState.name}\nEmail: ${formState.email}\n\nMessage:\n${formState.message}`;
+    window.open(
+      `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+        CONTACT_EMAIL
+      )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+      '_blank',
+      'noopener,noreferrer'
+    );
   };
 
   return (
@@ -681,17 +663,27 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
               />
             </div>
 
-            <Magnetic>
+            <div className="flex flex-wrap items-center gap-3">
+              <Magnetic>
+                <button
+                  type="submit"
+                  data-cursor="SEND"
+                  className="px-8 py-3.5 rounded-full theme-accent-bg font-semibold text-sm transition flex items-center gap-2"
+                >
+                  <span>Send Inquiry</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+              </Magnetic>
+
               <button
-                type="submit"
-                disabled={sending}
-                data-cursor="SEND"
-                className="px-8 py-3.5 rounded-full theme-accent-bg font-semibold text-sm transition flex items-center gap-2 disabled:opacity-60"
+                type="button"
+                onClick={openInGmail}
+                className="px-6 py-3.5 rounded-full border theme-border text-sm font-medium hover:border-[var(--accent)] transition flex items-center gap-2"
               >
-                <span>{sending ? 'Sending...' : 'Send Inquiry'}</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <Mail className="w-4 h-4 theme-accent" />
+                <span>Send via Gmail</span>
               </button>
-            </Magnetic>
+            </div>
           </form>
         </div>
       </section>
