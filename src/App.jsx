@@ -50,38 +50,22 @@ export default function App() {
     localStorage.setItem('dg_dark', String(darkMode));
   }, [darkMode]);
 
-  // Default song auto-start (with first-interaction fallback for browser autoplay policy)
+  // Play song automatically when entering Arcade (if sound is on); pause when leaving Arcade
   useEffect(() => {
     const audio = getAudioElement();
     if (!audio) return;
     audio.volume = musicVolume;
 
-    const tryPlay = () => {
-      if (!soundOn) return;
+    if (page === 'arcade' && soundOn) {
       audio
         .play()
         .then(() => setMusicPlaying(true))
         .catch(() => {});
-    };
-
-    tryPlay();
-
-    const unlockOnFirstGesture = () => {
-      if (soundOn && audio.paused) {
-        tryPlay();
-      }
-      window.removeEventListener('pointerdown', unlockOnFirstGesture);
-      window.removeEventListener('keydown', unlockOnFirstGesture);
-    };
-
-    window.addEventListener('pointerdown', unlockOnFirstGesture, { once: true });
-    window.addEventListener('keydown', unlockOnFirstGesture, { once: true });
-
-    return () => {
-      window.removeEventListener('pointerdown', unlockOnFirstGesture);
-      window.removeEventListener('keydown', unlockOnFirstGesture);
-    };
-  }, []);
+    } else if (page !== 'arcade') {
+      audio.pause();
+      setMusicPlaying(false);
+    }
+  }, [page]);
 
   const handleToggleSound = () => {
     const audio = getAudioElement();
@@ -92,7 +76,7 @@ export default function App() {
         if (!next) {
           audio.pause();
           setMusicPlaying(false);
-        } else {
+        } else if (page === 'arcade') {
           audio
             .play()
             .then(() => setMusicPlaying(true))
