@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUp, Code2, Github } from 'lucide-react';
 import { CURATED_REPOS, GITHUB_URL, GITHUB_USERNAME, LEETCODE_URL } from './data/portfolioData';
@@ -41,6 +41,7 @@ export default function App() {
   const [repos, setRepos] = useState(CURATED_REPOS);
   const [ghStats, setGhStats] = useState({ public_repos: 13, followers: 1 });
   const [toast, setToast] = useState('');
+  const pendingSectionRef = useRef(null);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -205,27 +206,47 @@ export default function App() {
     setTimeout(() => setToast(''), 3200);
   };
 
+  const scrollToSectionById = (sectionId) => {
+    const attemptScroll = (tries = 0) => {
+      const el = document.getElementById(sectionId);
+      if (el) {
+        const top = el.getBoundingClientRect().top + window.scrollY - 116;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        pendingSectionRef.current = null;
+      } else if (tries < 20) {
+        setTimeout(() => attemptScroll(tries + 1), 50);
+      }
+    };
+    attemptScroll();
+  };
+
+  useEffect(() => {
+    if (page === 'portfolio' && pendingSectionRef.current) {
+      scrollToSectionById(pendingSectionRef.current);
+    }
+  }, [page]);
+
   const navigateTo = (targetPage, sectionId) => {
-    setPage(targetPage);
     if (targetPage === 'arcade') {
+      pendingSectionRef.current = null;
+      setPage('arcade');
       window.history.replaceState(null, '', '/#arcade');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (targetPage === 'projects') {
+      pendingSectionRef.current = null;
+      setPage('projects');
       window.history.replaceState(null, '', '/#projects');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       window.history.replaceState(null, '', sectionId ? `/#${sectionId}` : '/');
-      setTimeout(() => {
-        if (sectionId) {
-          const el = document.getElementById(sectionId);
-          if (el) {
-            const top = el.getBoundingClientRect().top + window.scrollY - 116;
-            window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-          }
-        } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-      }, 60);
+      if (page === 'portfolio') {
+        if (sectionId) scrollToSectionById(sectionId);
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        pendingSectionRef.current = sectionId || null;
+        setPage('portfolio');
+        if (!sectionId) window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
   };
 
