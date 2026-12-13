@@ -30,7 +30,7 @@ export default function DraggableToolkit({ onSelectCategory }) {
 
       <div
         ref={constraintsRef}
-        className="relative min-h-[116px] rounded-2xl border border-dashed theme-border p-4 flex flex-wrap items-center justify-center gap-3 overflow-hidden"
+        className="relative min-h-[84px] rounded-2xl border border-dashed theme-border p-3.5 flex flex-wrap items-center justify-center gap-2.5 overflow-hidden"
       >
         {DRAG_ITEMS.map((item, idx) => (
           <motion.button

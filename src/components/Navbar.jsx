@@ -23,7 +23,7 @@ export default function Navbar({ page, darkMode, soundOn, onToggleSound, onToggl
       transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
       className="fixed top-4 inset-x-0 z-40 px-4"
     >
-      <nav className="relative max-w-5xl mx-auto theme-surface rounded-full px-4 sm:px-6 py-2 flex items-center justify-between shadow-lg dark:shadow-[0_10px_30px_-10px_rgba(59,130,246,0.35)]">
+      <nav className="relative max-w-6xl mx-auto theme-surface rounded-full px-4 sm:px-6 py-2 flex items-center justify-between gap-2 shadow-lg dark:shadow-[0_10px_30px_-10px_rgba(59,130,246,0.35)]">
         {/* Smooth Recessed Ceiling Light Strip + Soft Elliptical Wash (Blue Palette) */}
         <span
           aria-hidden="true"
@@ -67,7 +67,7 @@ export default function Navbar({ page, darkMode, soundOn, onToggleSound, onToggl
                   isProjects ? onNavigate('projects') : onNavigate('portfolio', link.id);
                 }}
                 style={isActive ? { backgroundColor: 'var(--accent)', color: 'var(--accent-contrast)' } : undefined}
-                className={`relative px-3.5 py-1.5 rounded-full transition ${isActive
+                className={`relative px-2.5 lg:px-3.5 py-1.5 rounded-full transition whitespace-nowrap ${isActive
                   ? 'font-semibold'
                   : isHovered
                     ? 'theme-accent'

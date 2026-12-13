@@ -113,14 +113,15 @@ export default function GamesPage({ onBackToPortfolio, musicState }) {
 
         {/* Game Selector Tabs with layoutId */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-          {MINI_GAMES.map((g) => {
+          {MINI_GAMES.map((g, idx) => {
             const active = activeGame === g.id;
+            const spanLastOnMobile = idx === MINI_GAMES.length - 1 ? 'col-span-2 sm:col-span-1' : '';
             return (
               <button
                 key={g.id}
                 onClick={() => setActiveGame(g.id)}
                 style={active ? { color: 'var(--accent-contrast)', borderColor: 'var(--accent)' } : undefined}
-                className={`relative p-5 rounded-2xl text-left border transition-colors ${
+                className={`relative p-4 sm:p-5 rounded-2xl text-left border transition-colors ${spanLastOnMobile} ${
                   active ? '' : 'theme-card'
                 }`}
               >

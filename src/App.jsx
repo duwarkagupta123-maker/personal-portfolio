@@ -304,7 +304,7 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      <footer className="border-t theme-border py-8 px-4 sm:px-8 max-w-7xl mx-auto">
+      <footer className="border-t theme-border pt-8 pb-20 sm:pb-10 px-4 sm:px-8 max-w-7xl mx-auto">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono theme-muted">
           <p>© {new Date().getFullYear()} Duwarka Gupta · Built with React &amp; Framer Motion</p>
           <div className="flex items-center gap-6">
