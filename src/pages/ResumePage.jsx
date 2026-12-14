@@ -208,23 +208,76 @@ export default function ResumePage({ onBackToPortfolio }) {
           </div>
         </section>
 
-        {/* Additional */}
+        {/* Achievements & Certifications */}
         <section>
           <h2 className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#0145F2] border-b border-slate-300 pb-1 mb-2">
-            Additional Highlights
+            Achievements &amp; Certifications
           </h2>
-          <ul className="list-disc pl-5 space-y-0.5 text-[13.2px] leading-[1.46] text-[#334155]">
-            <li>
-              Active problem solver on{' '}
+
+          <div className="space-y-2.5 text-[13.2px] leading-[1.42] text-[#1E293B]">
+            <div>
+              <p className="font-bold text-[#0F172A] mb-1">
+                Hackathons{' '}
+                <span className="font-normal text-[12px] text-[#475569]">
+                  (4 competitions — Thapar University &amp; Chitkara University)
+                </span>
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-0.5 pl-1">
+                <div className="flex items-baseline gap-2">
+                  <span className="font-semibold text-[#0145F2] min-w-[140px]">Hack Helix</span>
+                  <span className="text-[#334155]">— Thapar University</span>
+                </div>
+                <div className="flex items-baseline gap-2">
+                  <span className="font-semibold text-[#0145F2] min-w-[140px]">FINVASIA Hackathon</span>
+                  <span className="text-[#334155]">— Chitkara University</span>
+                </div>
+                <div className="flex items-baseline gap-2">
+                  <span className="font-semibold text-[#0145F2] min-w-[140px]">SIH Internal 2026</span>
+                  <span className="text-[#334155]">— Chitkara University</span>
+                </div>
+                <div className="flex items-baseline gap-2">
+                  <span className="font-semibold text-[#0145F2] min-w-[140px]">The Builder&apos;s Theory</span>
+                  <span className="text-[#334155]">— Chitkara University</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p className="font-bold text-[#0F172A] mb-1">Certifications</p>
+              <div className="space-y-0.5 pl-1">
+                <div className="flex flex-wrap items-baseline gap-x-3">
+                  <span className="font-semibold text-[#0145F2] min-w-[120px]">Microsoft</span>
+                  <span className="text-[#334155]">Azure Fundamentals (AZ-900); Azure AI Fundamentals (AI-900)</span>
+                </div>
+                <div className="flex flex-wrap items-baseline gap-x-3">
+                  <span className="font-semibold text-[#0145F2] min-w-[120px]">DeepLearning.AI</span>
+                  <span className="text-[#334155]">AI and Disaster Management</span>
+                </div>
+                <div className="flex flex-wrap items-baseline gap-x-3">
+                  <span className="font-semibold text-[#0145F2] min-w-[120px]">Cisco</span>
+                  <span className="text-[#334155]">Apply AI: Analyze Customer Reviews; Introduction to Modern AI</span>
+                </div>
+                <div className="flex flex-wrap items-baseline gap-x-3">
+                  <span className="font-semibold text-[#0145F2] min-w-[120px]">BID (×5)</span>
+                  <span className="text-[#334155]">
+                    Natural Disaster Risk, Qualitative &amp; Quantitative Analysis, Climate Change Risk Assessment
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="text-[12.8px] text-[#334155]">
+              <strong className="text-[#0F172A]">Problem Solving:</strong> Active DSA &amp; Java OOPS solver on{' '}
               <a href={LEETCODE_URL} target="_blank" rel="noreferrer" className="text-[#0145F2] hover:underline">
                 LeetCode (@{LEETCODE_USERNAME})
               </a>{' '}
-              with a focus on Data Structures, Algorithms, and Java OOPS.
-            </li>
-            <li>
-              Built and deployed 6+ web applications and hackathon prototypes (including Finvasia Hackathon, Veda Vigil, FarmSphere, and Streamlit Calculator) on GitHub &amp; Vercel.
-            </li>
-          </ul>
+              · 13+ public repositories on{' '}
+              <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="text-[#0145F2] hover:underline">
+                GitHub
+              </a>
+              .
+            </div>
+          </div>
         </section>
       </article>
     </motion.div>

@@ -370,7 +370,7 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
               <Layers className="w-5 h-5 text-[#4F46E5] dark:text-[#818CF8]" />
               <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">Hackathon Speed</h3>
               <p className="text-sm theme-muted leading-relaxed">
-                Rapid prototyping under pressure — Finvasia Hackathon, Risk-Umbrella &amp; more.
+                Rapid prototyping under pressure — Hack Helix, FINVASIA, SIH Internal 2026 &amp; The Builder&apos;s Theory.
               </p>
             </div>
             <button
