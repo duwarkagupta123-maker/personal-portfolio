@@ -29,25 +29,6 @@ export const CURATED_REPOS = [
   },
   {
     id: '02',
-    name: 'Risk-Umbrella',
-    title: 'Risk Umbrella',
-    year: '2026',
-    tagline: 'Disaster Coverage & Gap Simulator',
-    description:
-      'One umbrella for your stuff and your people. See what’s NOT covered — flood, theft, disability. Patch gaps, simulate double disasters, and share your family’s safety story.',
-    highlights: [
-      'Interactive policy gap detector for flood, theft & disability',
-      'Double-disaster scenario simulator',
-      'Shareable family safety story summary',
-    ],
-    language: 'JavaScript',
-    category: 'JavaScript',
-    tags: ['JavaScript', 'Simulation', 'Web App'],
-    html_url: `${GITHUB_URL}/Risk-Umbrella`,
-    image: './project1.png',
-  },
-  {
-    id: '03',
     name: 'CodeKaro',
     title: 'CodeKaro Judge',
     year: '2026',
@@ -67,7 +48,7 @@ export const CURATED_REPOS = [
     image: './project3.png',
   },
   {
-    id: '04',
+    id: '03',
     name: 'project-margway',
     title: 'Margway',
     year: '2025',
@@ -88,6 +69,25 @@ export const CURATED_REPOS = [
   },
   {
     id: '04',
+    name: 'Risk-Umbrella',
+    title: 'Risk Umbrella',
+    year: '2026',
+    tagline: 'Disaster Coverage & Gap Simulator',
+    description:
+      'One umbrella for your stuff and your people. See what’s NOT covered — flood, theft, disability. Patch gaps, simulate double disasters, and share your family’s safety story.',
+    highlights: [
+      'Interactive policy gap detector for flood, theft & disability',
+      'Double-disaster scenario simulator',
+      'Shareable family safety story summary',
+    ],
+    language: 'JavaScript',
+    category: 'JavaScript',
+    tags: ['JavaScript', 'Simulation', 'Web App'],
+    html_url: `${GITHUB_URL}/Risk-Umbrella`,
+    image: './project1.png',
+  },
+  {
+    id: '05',
     name: 'veda-vigil',
     title: 'Veda Vigil',
     year: '2026',
