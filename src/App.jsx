@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUp, Code2, Github, Mail } from 'lucide-react';
-import { CONTACT_EMAIL, CURATED_REPOS, GITHUB_URL, GITHUB_USERNAME, LEETCODE_URL } from './data/portfolioData';
+import { ArrowUp, Code2, Github, Instagram, Mail } from 'lucide-react';
+import { CONTACT_EMAIL, CURATED_REPOS, GITHUB_URL, GITHUB_USERNAME, INSTAGRAM_URL, LEETCODE_URL } from './data/portfolioData';
 import { getAudioElement, PLAYLIST } from './utils/musicPlayer';
 import Navbar from './components/Navbar';
 import CommandPalette from './components/CommandPalette';
@@ -332,6 +332,15 @@ export default function App() {
             >
               <Code2 className="w-3.5 h-3.5" />
               <span>LeetCode</span>
+            </a>
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-[#6366F1] transition flex items-center gap-1.5"
+            >
+              <Instagram className="w-3.5 h-3.5" />
+              <span>Instagram</span>
             </a>
             <button onClick={() => navigateTo('arcade')} className="hover:text-[#6366F1] transition">
               Arcade

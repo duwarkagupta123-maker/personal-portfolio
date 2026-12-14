@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowUpRight, Code2, Copy, Gamepad2, Github, Layers, Mail, Sparkles, Terminal } from 'lucide-react';
+import { ArrowUpRight, Code2, Copy, Gamepad2, Github, Instagram, Layers, Mail, Sparkles, Terminal } from 'lucide-react';
 import {
   CONTACT_EMAIL,
   GITHUB_URL,
   GITHUB_USERNAME,
+  INSTAGRAM_URL,
+  INSTAGRAM_USERNAME,
   LEETCODE_URL,
   LEETCODE_USERNAME,
   SKILL_GROUPS,
@@ -170,6 +172,16 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
               >
                 <Code2 className="w-4 h-4" />
                 <span>LeetCode</span>
+              </a>
+
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="px-3.5 py-3 text-xs font-mono uppercase tracking-wider theme-muted hover:text-[#4F46E5] dark:hover:text-white transition flex items-center gap-2"
+              >
+                <Instagram className="w-4 h-4" />
+                <span>Instagram</span>
               </a>
             </motion.div>
 
@@ -613,6 +625,26 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
                 onClick={() => copyText(LEETCODE_URL, 'LeetCode URL')}
                 className="p-1.5 rounded-lg hover:bg-[var(--accent-soft)] theme-muted hover:text-[var(--accent)] transition shrink-0"
                 title="Copy LeetCode URL"
+              >
+                <Copy className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between p-4 rounded-2xl border theme-border hover:border-[var(--accent)] transition">
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2.5 hover:underline truncate"
+              >
+                <Instagram className="w-4 h-4 theme-accent shrink-0" />
+                <span className="truncate">@{INSTAGRAM_USERNAME}</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => copyText(INSTAGRAM_URL, 'Instagram URL')}
+                className="p-1.5 rounded-lg hover:bg-[var(--accent-soft)] theme-muted hover:text-[var(--accent)] transition shrink-0"
+                title="Copy Instagram URL"
               >
                 <Copy className="w-3.5 h-3.5" />
               </button>

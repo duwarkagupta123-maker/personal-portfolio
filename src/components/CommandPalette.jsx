@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Search } from 'lucide-react';
-import { CONTACT_EMAIL, GITHUB_URL, LEETCODE_URL } from '../data/portfolioData';
+import { CONTACT_EMAIL, GITHUB_URL, INSTAGRAM_URL, LEETCODE_URL } from '../data/portfolioData';
 import { EASE_EXPO } from './MotionPrimitives';
 
 export default function CommandPalette({ open, onClose, onNavigate, onToggleTheme }) {
@@ -39,6 +39,11 @@ export default function CommandPalette({ open, onClose, onNavigate, onToggleThem
       label: 'Open LeetCode (@duwarkagupta)',
       tag: 'External',
       run: () => window.open(LEETCODE_URL, '_blank', 'noopener,noreferrer'),
+    },
+    {
+      label: 'Open Instagram (@luckygupta._.09)',
+      tag: 'External',
+      run: () => window.open(INSTAGRAM_URL, '_blank', 'noopener,noreferrer'),
     },
   ];
 
