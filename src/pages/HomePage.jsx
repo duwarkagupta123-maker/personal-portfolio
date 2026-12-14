@@ -13,6 +13,7 @@ import {
 import { EASE_EXPO, Magnetic, MaskedReveal } from '../components/MotionPrimitives';
 import ProjectPreview from '../components/ProjectPreview';
 import DraggableToolkit from '../components/DraggableToolkit';
+import DeveloperJourney from '../components/DeveloperJourney';
 
 const CATEGORIES = ['All', 'JavaScript', 'Frontend', 'Full-Stack', 'Python', 'Hackathon'];
 
@@ -474,6 +475,10 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
               </ul>
             </motion.div>
           ))}
+        </div>
+
+        <div className="mt-8">
+          <DeveloperJourney />
         </div>
 
         <div className="mt-6">
