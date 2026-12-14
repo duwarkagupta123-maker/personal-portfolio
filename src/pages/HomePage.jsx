@@ -412,6 +412,8 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}
+                whileHover={{ y: -5 }}
+                whileTap={{ scale: 0.985 }}
                 transition={{ duration: 0.32, delay: idx * 0.03, ease: EASE_EXPO }}
                 key={repo.name}
                 onClick={() => window.open(repo.liveUrl || repo.html_url, '_blank', 'noopener,noreferrer')}
@@ -493,9 +495,10 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
               key={group.title}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -4 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, delay: i * 0.06, ease: EASE_EXPO }}
-              className="theme-card rounded-2xl p-6"
+              className="theme-card rounded-2xl p-6 hover:border-[var(--accent)] transition-colors"
             >
               <span className="font-mono text-xs text-[#4F46E5] dark:text-[#818CF8]">{group.index}</span>
               <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white mt-1.5 mb-4">{group.title}</h3>

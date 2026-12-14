@@ -154,9 +154,9 @@ export function Preloader({ onComplete }) {
         setTimeout(() => {
           sessionStorage.setItem('dg_session_loaded', 'true');
           onComplete();
-        }, 280);
+        }, 180);
       }
-    }, 20);
+    }, 11);
     return () => clearInterval(interval);
   }, [onComplete]);
 
@@ -169,7 +169,7 @@ export function Preloader({ onComplete }) {
     <motion.div
       initial={{ y: 0 }}
       exit={{ y: '-100%' }}
-      transition={{ duration: 0.75, ease: EASE_EXPO }}
+      transition={{ duration: 0.55, ease: EASE_EXPO }}
       style={{ backgroundColor: 'var(--bg)', color: 'var(--text)' }}
       className="fixed inset-0 z-50 flex flex-col justify-between p-6 sm:p-12"
     >
@@ -232,57 +232,78 @@ export function Preloader({ onComplete }) {
 }
 
 export function RefreshLoader({ onComplete }) {
-  const [step, setStep] = useState(0);
-  const steps = ['Syncing GitHub repositories...', 'Restoring theme & arcade scores...', 'Ready.'];
-
   useEffect(() => {
-    const t1 = setTimeout(() => setStep(1), 650);
-    const t2 = setTimeout(() => setStep(2), 1300);
-    const t3 = setTimeout(onComplete, 1850);
-    return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-      clearTimeout(t3);
-    };
+    const t = setTimeout(onComplete, 1500);
+    return () => clearTimeout(t);
   }, [onComplete]);
 
   return (
     <motion.div
-      initial={{ opacity: 1 }}
-      exit={{ opacity: 0, y: -24 }}
+      initial={{ y: 0 }}
+      exit={{ y: '-100%' }}
       transition={{ duration: 0.55, ease: EASE_EXPO }}
       style={{ backgroundColor: 'var(--bg)', color: 'var(--text)' }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-6"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-between p-6 sm:p-10"
     >
-      <div className="theme-card rounded-3xl p-8 sm:p-10 max-w-md w-full text-center space-y-5 shadow-2xl">
-        <div className="flex items-center justify-center gap-2 font-mono text-xs uppercase tracking-widest theme-accent">
-          <span style={{ backgroundColor: 'var(--accent)' }} className="w-2 h-2 rounded-full animate-ping" />
-          <span>Session Refresh</span>
-        </div>
+      <div className="w-full flex items-center justify-between font-mono text-xs uppercase tracking-widest theme-muted">
+        <span>DUWARKA.DEV</span>
+        <span>REFRESHING</span>
+      </div>
 
-        <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">
-          Welcome back to{' '}
-          <span className="font-serif italic font-normal theme-accent">Duwarka.dev</span>
-        </h2>
-
-        <motion.p
-          key={step}
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="font-mono text-xs theme-muted"
-        >
-          {steps[step]}
-        </motion.p>
-
-        <div className="w-full h-1 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--border)' }}>
-          <motion.div
-            initial={{ width: '10%' }}
-            animate={{ width: step === 0 ? '40%' : step === 1 ? '80%' : '100%' }}
-            transition={{ duration: 0.45, ease: EASE_EXPO }}
-            style={{ backgroundColor: 'var(--accent)' }}
-            className="h-full rounded-full"
+      <div className="flex flex-col items-center text-center space-y-5">
+        {/* Animated SVG Ring around Brand Logo */}
+        <div className="relative w-24 h-24 flex items-center justify-center">
+          <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full -rotate-90">
+            <circle
+              cx="50"
+              cy="50"
+              r="44"
+              fill="none"
+              stroke="var(--border)"
+              strokeWidth="3"
+            />
+            <motion.circle
+              cx="50"
+              cy="50"
+              r="44"
+              fill="none"
+              stroke="var(--accent)"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 1.25, ease: EASE_EXPO }}
+            />
+          </svg>
+          <img
+            src="./logo.png"
+            alt="Duwarka"
+            className="w-14 h-14 rounded-full object-cover shadow-md"
           />
         </div>
+
+        <div className="space-y-1.5">
+          <div className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Back in the{' '}
+            <span className="font-serif italic font-normal text-[#0145F2] dark:text-[#60A5FA]">
+              workspace.
+            </span>
+          </div>
+          <p className="font-mono text-xs uppercase tracking-[0.25em] text-slate-600 dark:text-slate-300">
+            THINK · CODE · BUILD · SHIP
+          </p>
+        </div>
+      </div>
+
+      {/* Bottom Sleek Progress Line */}
+      <div className="w-full max-w-xs h-[2px] rounded-full overflow-hidden" style={{ backgroundColor: 'var(--border)' }}>
+        <motion.div
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 1.35, ease: EASE_EXPO }}
+          style={{ backgroundColor: 'var(--accent)', transformOrigin: 'left' }}
+          className="w-full h-full"
+        />
       </div>
     </motion.div>
   );

@@ -1,230 +1,274 @@
-import { useRef } from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion';
 import { EASE_EXPO } from './MotionPrimitives';
 
 const JOURNEY_STEPS = [
   {
     num: '01',
-    title: 'FRONTEND DEVELOPMENT',
+    line1: 'FRONTEND',
+    line2: 'DEVELOPMENT',
     desc: 'Creating interactive and responsive web experiences.',
-    tags: 'React · JavaScript · HTML · CSS',
+    tags: ['React', 'JavaScript', 'HTML', 'CSS'],
     side: 'left',
+    threshold: 0.06,
     doodle: (
-      <svg viewBox="0 0 40 40" className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M13 13 L6 20 L13 27" />
-        <path d="M27 13 L34 20 L27 27" />
-        <path d="M22 10 L18 30" />
+      <svg viewBox="0 0 44 44" className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="4" y="7" width="36" height="28" rx="5" fill="var(--accent-soft)" />
+        <path d="M16 17 L10 22 L16 27" />
+        <path d="M28 17 L34 22 L28 27" />
+        <path d="M24 15 L20 29" />
       </svg>
     ),
   },
   {
     num: '02',
-    title: 'BACKEND ENGINEERING',
+    line1: 'BACKEND',
+    line2: 'ENGINEERING',
     desc: 'Building application logic and connecting systems.',
-    tags: 'Java · APIs · Backend Logic',
+    tags: ['Java', 'APIs', 'Express', 'Node.js'],
     side: 'right',
+    threshold: 0.22,
     doodle: (
-      <svg viewBox="0 0 40 40" className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="7" y="8" width="26" height="9" rx="3" />
-        <rect x="7" y="23" width="26" height="9" rx="3" />
-        <circle cx="13" cy="12.5" r="1.3" fill="currentColor" />
-        <circle cx="13" cy="27.5" r="1.3" fill="currentColor" />
+      <svg viewBox="0 0 44 44" className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="6" y="8" width="32" height="11" rx="4" fill="var(--accent-soft)" />
+        <rect x="6" y="25" width="32" height="11" rx="4" fill="var(--accent-soft)" />
+        <circle cx="13" cy="13.5" r="1.5" fill="currentColor" />
+        <circle cx="13" cy="30.5" r="1.5" fill="currentColor" />
       </svg>
     ),
   },
   {
     num: '03',
-    title: 'DATABASE DESIGN',
+    line1: 'DATABASE',
+    line2: 'DESIGN',
     desc: 'Organizing data and designing efficient databases.',
-    tags: 'MySQL · SQL · DBMS',
+    tags: ['MySQL', 'SQL', 'DBMS'],
     side: 'left',
+    threshold: 0.38,
     doodle: (
-      <svg viewBox="0 0 40 40" className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <ellipse cx="20" cy="11" rx="11" ry="4.5" />
-        <path d="M9 11 V29 C9 31.5 13.9 33.5 20 33.5 C26.1 33.5 31 31.5 31 29 V11" />
-        <path d="M9 20 C9 22.5 13.9 24.5 20 24.5 C26.1 24.5 31 22.5 31 20" />
+      <svg viewBox="0 0 44 44" className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+        <ellipse cx="22" cy="11" rx="12" ry="5" fill="var(--accent-soft)" />
+        <path d="M10 11 V32 C10 34.8 15.4 37 22 37 C28.6 37 34 34.8 34 32 V11" />
+        <path d="M10 21.5 C10 24.3 15.4 26.5 22 26.5 C28.6 26.5 34 24.3 34 21.5" />
       </svg>
     ),
   },
   {
     num: '04',
-    title: 'AI & AUTOMATION',
+    line1: 'AI &',
+    line2: 'AUTOMATION',
     desc: 'Exploring intelligent tools and automation workflows.',
-    tags: 'AI · Automation · Experiments',
+    tags: ['AI', 'Automation', 'Puppeteer'],
     side: 'right',
+    threshold: 0.54,
     doodle: (
-      <svg viewBox="0 0 40 40" className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M20 5 L23.5 16.5 L35 20 L23.5 23.5 L20 35 L16.5 23.5 L5 20 L16.5 16.5 Z" />
+      <svg viewBox="0 0 44 44" className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M22 5 L26 18 L39 22 L26 26 L22 39 L18 26 L5 22 L18 18 Z" fill="var(--accent-soft)" />
       </svg>
     ),
   },
   {
     num: '05',
-    title: 'PROBLEM SOLVING',
+    line1: 'PROBLEM',
+    line2: 'SOLVING',
     desc: 'Turning complex problems into simple solutions.',
-    tags: 'DSA · Algorithms · Logic',
+    tags: ['DSA', 'Algorithms', 'LeetCode'],
     side: 'left',
+    threshold: 0.7,
     doodle: (
-      <svg viewBox="0 0 40 40" className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="4" />
-        <circle cx="28" cy="12" r="4" />
-        <circle cx="20" cy="29" r="4" />
-        <path d="M15.5 14 L18.5 25.5 M24.5 14 L21.5 25.5" />
+      <svg viewBox="0 0 44 44" className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="13" cy="13" r="5" fill="var(--accent-soft)" />
+        <circle cx="31" cy="13" r="5" fill="var(--accent-soft)" />
+        <circle cx="22" cy="32" r="5" fill="var(--accent-soft)" />
+        <path d="M16.5 16.5 L20 27.5 M27.5 16.5 L24 27.5" />
       </svg>
     ),
   },
   {
     num: '06',
-    title: 'BUILD & DEPLOY',
+    line1: 'BUILD &',
+    line2: 'DEPLOY',
     desc: 'Turning ideas into working digital products.',
-    tags: 'GitHub · Vercel · Projects',
+    tags: ['GitHub', 'Vercel', 'Projects'],
     side: 'right',
+    threshold: 0.86,
     doodle: (
-      <svg viewBox="0 0 40 40" className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M20 6 C27 11 29 19 25 28 L15 28 C11 19 13 11 20 6 Z" />
-        <circle cx="20" cy="17" r="2.5" />
-        <path d="M15 28 L11 33 M25 28 L29 33" />
+      <svg viewBox="0 0 44 44" className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M22 6 C30 12 32 21 27 31 L17 31 C12 21 14 12 22 6 Z" fill="var(--accent-soft)" />
+        <circle cx="22" cy="19" r="3" />
+        <path d="M17 31 L12 37 M27 31 L32 37" />
       </svg>
     ),
   },
 ];
 
-// Continuous hand-drawn looping scribble path for desktop center spine
-const DESKTOP_SCRIBBLE_PATH =
-  'M 130 15 C 210 75, 45 140, 130 205 C 215 270, 50 335, 130 405 C 210 475, 45 540, 130 610 C 215 680, 50 745, 130 815 C 210 885, 45 950, 130 1020 C 195 1075, 95 1135, 130 1185';
-
-// Compact scribble path for mobile left spine
-const MOBILE_SCRIBBLE_PATH =
-  'M 24 10 C 42 75, 8 140, 24 205 C 42 270, 8 335, 24 405 C 42 475, 8 540, 24 610 C 42 680, 8 745, 24 815 C 42 885, 8 950, 24 1020 C 38 1085, 12 1140, 24 1190';
+// Thick sweeping S-curve ribbon (two26.studio style):
+// Bends right around row 1, left around row 2, right around row 3, etc., cradling each step inside its inner pocket.
+const RIBBON_PATH =
+  'M 220 10 C 480 25, 690 70, 690 135 C 690 215, 110 230, 110 330 C 110 430, 690 430, 690 530 C 690 630, 110 630, 110 730 C 110 830, 690 830, 690 930 C 690 1030, 110 1030, 110 1115 C 110 1165, 360 1185, 520 1192';
 
 export default function DeveloperJourney() {
   const containerRef = useRef(null);
+  const [progress, setProgress] = useState(0);
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ['start 72%', 'end 68%'],
+    offset: ['start 72%', 'end 72%'],
   });
+
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 24,
+    stiffness: 130,
+    damping: 26,
     restDelta: 0.001,
   });
 
+  useMotionValueEvent(smoothProgress, 'change', (latest) => {
+    setProgress(latest);
+  });
+
   return (
-    <div ref={containerRef} className="theme-card rounded-3xl p-6 sm:p-10 lg:p-12 overflow-hidden">
+    <div ref={containerRef} className="py-10 sm:py-14 relative overflow-hidden">
       {/* Header */}
-      <div className="text-center max-w-2xl mx-auto space-y-2 mb-12">
-        <div className="font-mono text-xs uppercase tracking-widest theme-accent">
-          DUWARKA.DEV // WORKFLOW
+      <div className="text-center max-w-3xl mx-auto space-y-2.5 mb-12 px-4">
+        <div className="font-mono text-xs uppercase tracking-[0.25em] theme-accent font-semibold">
+          DUWARKA.DEV
         </div>
-        <h3 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+        <h3 className="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.02]">
           THIS IS HOW I{' '}
           <span className="font-serif italic font-normal theme-accent">BUILD</span> THINGS.
         </h3>
-        <p className="font-mono text-xs uppercase tracking-[0.25em] theme-muted pt-1">
-          THINK · CODE · BUILD · SHIP
+        <p className="font-mono text-xs uppercase tracking-[0.3em] theme-muted pt-1">
+          THINK. CODE. BUILD. SHIP.
         </p>
       </div>
 
-      {/* Timeline + Animated Scribble Path */}
-      <div className="relative max-w-5xl mx-auto">
-        {/* Desktop Center Scribble SVG */}
+      {/* S-Curve Ribbon + Pocket-Aligned Steps */}
+      <div className="relative max-w-4xl mx-auto min-h-[1060px] sm:min-h-[1180px] flex flex-col justify-between py-6 px-4 sm:px-8">
+        {/* Thick Sweeping Ribbon SVG */}
         <svg
-          viewBox="0 0 260 1200"
+          viewBox="0 0 800 1200"
           preserveAspectRatio="none"
-          className="hidden md:block pointer-events-none absolute left-1/2 -translate-x-1/2 top-0 h-full w-48 lg:w-60"
+          className="pointer-events-none absolute inset-0 w-full h-full z-0"
           aria-hidden="true"
         >
-          {/* Faint remaining trail */}
+          {/* Lighter undrawn trail ahead */}
           <path
-            d={DESKTOP_SCRIBBLE_PATH}
+            d={RIBBON_PATH}
             fill="none"
             stroke="var(--accent)"
             strokeOpacity="0.2"
-            strokeWidth="5"
+            strokeWidth="22"
             strokeLinecap="round"
+            strokeLinejoin="round"
           />
-          {/* Scroll-driven active scribble path */}
+          {/* Bold scroll-driven active ribbon */}
           <motion.path
-            d={DESKTOP_SCRIBBLE_PATH}
+            d={RIBBON_PATH}
             fill="none"
             stroke="var(--accent)"
-            strokeWidth="5"
+            strokeOpacity="0.92"
+            strokeWidth="22"
             strokeLinecap="round"
+            strokeLinejoin="round"
             style={{ pathLength: smoothProgress }}
           />
         </svg>
 
-        {/* Mobile Left Scribble SVG */}
-        <svg
-          viewBox="0 0 48 1200"
-          preserveAspectRatio="none"
-          className="md:hidden pointer-events-none absolute left-0 top-0 h-full w-10"
-          aria-hidden="true"
-        >
-          <path
-            d={MOBILE_SCRIBBLE_PATH}
-            fill="none"
-            stroke="var(--accent)"
-            strokeOpacity="0.2"
-            strokeWidth="3.5"
-            strokeLinecap="round"
-          />
-          <motion.path
-            d={MOBILE_SCRIBBLE_PATH}
-            fill="none"
-            stroke="var(--accent)"
-            strokeWidth="3.5"
-            strokeLinecap="round"
-            style={{ pathLength: smoothProgress }}
-          />
-        </svg>
-
-        {/* 6 Alternating Content Blocks */}
-        <div className="space-y-8 md:space-y-12 relative z-10">
-          {JOURNEY_STEPS.map((step, idx) => {
+        {/* 6 Steps Cradled Inside Each S-Curve Pocket */}
+        <div className="relative z-10 space-y-12 sm:space-y-16 my-auto">
+          {JOURNEY_STEPS.map((step) => {
             const isLeft = step.side === 'left';
+            const reached = progress >= step.threshold;
+
             return (
               <div
                 key={step.num}
-                className="grid grid-cols-1 md:grid-cols-12 items-center gap-4 md:gap-6 pl-12 md:pl-0"
+                className={`flex ${isLeft ? 'justify-start' : 'justify-end'}`}
               >
-                {/* Left Column */}
-                <div className={`md:col-span-5 ${isLeft ? 'md:text-right' : 'md:order-3 md:text-left'}`}>
-                  <motion.div
-                    initial={{ opacity: 0, x: isLeft ? -24 : 24, y: 12 }}
-                    whileInView={{ opacity: 1, x: 0, y: 0 }}
-                    viewport={{ once: true, amount: 'some' }}
-                    transition={{ duration: 0.6, delay: idx * 0.04, ease: EASE_EXPO }}
-                    className="p-5 sm:p-6 rounded-2xl border theme-border bg-white/60 dark:bg-[#0B1120]/65 backdrop-blur-md hover:border-[var(--accent)] transition-colors space-y-2"
+                <motion.div
+                  animate={{
+                    opacity: reached ? 1 : 0.35,
+                    y: reached ? 0 : 14,
+                    scale: reached ? 1 : 0.97,
+                  }}
+                  transition={{ duration: 0.45, ease: EASE_EXPO }}
+                  className={`w-[74%] sm:w-[58%] md:w-[52%] p-4 sm:p-5 rounded-2xl backdrop-blur-[6px] ${
+                    isLeft ? 'text-left' : 'text-right'
+                  }`}
+                >
+                  <div
+                    className={`flex items-center gap-3 mb-2 ${
+                      isLeft ? 'justify-start' : 'justify-end flex-row-reverse'
+                    }`}
                   >
-                    <div className="font-mono text-xs font-bold theme-accent">
-                      {step.num}. {step.title}
-                    </div>
-                    <p className="text-sm sm:text-base text-slate-800 dark:text-slate-200 font-medium leading-relaxed">
-                      {step.desc}
-                    </p>
-                    <div className="font-mono text-[11px] theme-muted pt-1">
-                      {step.tags}
-                    </div>
-                  </motion.div>
-                </div>
+                    <motion.div
+                      animate={
+                        reached
+                          ? {
+                              rotate: isLeft ? [-6, -2, -6] : [6, 2, 6],
+                              y: [0, -4, 0],
+                              scale: 1.08,
+                            }
+                          : { rotate: 0, y: 0, scale: 0.82 }
+                      }
+                      whileHover={{ scale: 1.22, rotate: isLeft ? 10 : -10 }}
+                      transition={
+                        reached
+                          ? {
+                              y: { duration: 2.6, repeat: Infinity, ease: 'easeInOut' },
+                              rotate: { duration: 3.2, repeat: Infinity, ease: 'easeInOut' },
+                              scale: { type: 'spring', stiffness: 320, damping: 16 },
+                            }
+                          : { type: 'spring', stiffness: 300, damping: 20 }
+                      }
+                      className="theme-accent shrink-0 cursor-pointer"
+                    >
+                      {step.doodle}
+                    </motion.div>
+                    <span className="font-mono text-xs font-bold tracking-widest theme-accent">
+                      {step.num} //
+                    </span>
+                  </div>
 
-                {/* Center Doodle Node */}
-                <div className="hidden md:flex md:col-span-2 md:order-2 justify-center">
-                  <motion.div
-                    initial={{ scale: 0.6, rotate: -18, opacity: 0 }}
-                    whileInView={{ scale: 1, rotate: 0, opacity: 1 }}
-                    whileHover={{ scale: 1.15, rotate: 8 }}
-                    viewport={{ once: true, amount: 'some' }}
-                    transition={{ type: 'spring', stiffness: 320, damping: 18 }}
-                    className="w-14 h-14 rounded-2xl theme-accent-bg flex items-center justify-center shadow-lg"
+                  <motion.h4
+                    animate={{ x: reached ? 0 : isLeft ? -10 : 10 }}
+                    transition={{ duration: 0.4, ease: EASE_EXPO }}
+                    className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight leading-[0.98] text-slate-900 dark:text-white"
                   >
-                    {step.doodle}
-                  </motion.div>
-                </div>
+                    <span className="block">{step.line1}</span>
+                    <span className="block theme-accent">{step.line2}</span>
+                  </motion.h4>
 
-                {/* Spacer Column */}
-                <div className={`hidden md:block md:col-span-5 ${isLeft ? 'md:order-3' : 'md:order-1'}`} />
+                  <p className="text-xs sm:text-sm theme-muted leading-relaxed mt-2">
+                    {step.desc}
+                  </p>
+
+                  <div
+                    className={`flex flex-wrap gap-1.5 mt-2.5 ${
+                      isLeft ? 'justify-start' : 'justify-end'
+                    }`}
+                  >
+                    {step.tags.map((tag, tIdx) => (
+                      <motion.span
+                        key={tag}
+                        animate={{
+                          opacity: reached ? 1 : 0.35,
+                          scale: reached ? 1 : 0.88,
+                          y: reached ? 0 : 6,
+                        }}
+                        whileHover={{ scale: 1.08, y: -2 }}
+                        transition={{
+                          duration: 0.3,
+                          delay: reached ? tIdx * 0.045 : 0,
+                          ease: EASE_EXPO,
+                        }}
+                        className="px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono theme-accent-soft border theme-border cursor-default"
+                      >
+                        {tag}
+                      </motion.span>
+                    ))}
+                  </div>
+                </motion.div>
               </div>
             );
           })}
