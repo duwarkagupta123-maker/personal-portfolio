@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowUpRight, Code2, Copy, FileText, Gamepad2, Github, Instagram, Layers, Mail, Sparkles, Terminal } from 'lucide-react';
+import { ArrowUpRight, Award, Code2, Copy, FileText, Gamepad2, Github, Instagram, Layers, Mail, Sparkles, Terminal, Trophy } from 'lucide-react';
 import {
+  CERTIFICATIONS,
   CONTACT_EMAIL,
   GITHUB_URL,
   GITHUB_USERNAME,
+  HACKATHONS,
   INSTAGRAM_URL,
   INSTAGRAM_USERNAME,
   LEETCODE_URL,
@@ -556,6 +558,104 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
         </div>
       </section>
 
+      {/* --- HACKATHONS & CERTIFICATIONS --- */}
+      <section id="achievements" className="px-4 sm:px-8 max-w-7xl mx-auto py-12">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span className="font-mono text-xs uppercase tracking-widest theme-accent">
+              04 — Milestones
+            </span>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mt-1.5">
+              Hackathons &amp;{' '}
+              <span className="font-serif italic font-normal theme-accent">Certifications.</span>
+            </h2>
+          </div>
+
+          <button
+            onClick={() => onNavigate('resume')}
+            className="self-start sm:self-auto px-4 py-2 rounded-full theme-card hover:border-[var(--accent)] text-xs font-mono uppercase tracking-wider transition flex items-center gap-1.5"
+          >
+            <span>View Full Resume</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        {/* Hackathons 2x2 Grid */}
+        <div className="mb-8">
+          <div className="flex items-center gap-2 mb-4">
+            <Trophy className="w-4 h-4 text-[#0145F2] dark:text-[#60A5FA]" />
+            <h3 className="font-mono text-xs uppercase tracking-widest text-slate-700 dark:text-slate-300">
+              Hackathons (4 Competitions — Thapar &amp; Chitkara)
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {HACKATHONS.map((hack, i) => (
+              <motion.div
+                key={hack.title}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -4 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: i * 0.06, ease: EASE_EXPO }}
+                className="theme-card rounded-2xl p-6 hover:border-[var(--accent)] transition-colors space-y-2.5"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-mono text-xs text-[#4F46E5] dark:text-[#818CF8]">
+                    {hack.index} // {hack.organizer}
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-[#0145F2]/10 text-[#0145F2] dark:bg-[#3B82F6]/15 dark:text-[#60A5FA]">
+                    {hack.tag}
+                  </span>
+                </div>
+                <h4 className="font-display text-xl font-bold text-slate-900 dark:text-white">
+                  {hack.title}
+                </h4>
+                <p className="text-sm theme-muted leading-relaxed">
+                  {hack.description}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* Certifications Grid */}
+        <div>
+          <div className="flex items-center gap-2 mb-4">
+            <Award className="w-4 h-4 text-[#0145F2] dark:text-[#60A5FA]" />
+            <h3 className="font-mono text-xs uppercase tracking-widest text-slate-700 dark:text-slate-300">
+              Verified Certifications
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {CERTIFICATIONS.map((cert, i) => (
+              <motion.div
+                key={cert.issuer}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -3 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: i * 0.05, ease: EASE_EXPO }}
+                className="theme-card rounded-2xl p-5 hover:border-[var(--accent)] transition-colors flex flex-col justify-between gap-3"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-display text-base font-bold text-[#0145F2] dark:text-[#60A5FA]">
+                    {cert.issuer}
+                  </span>
+                  <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border border-slate-300/60 dark:border-slate-700 theme-muted">
+                    {cert.badge}
+                  </span>
+                </div>
+                <p className="text-xs sm:text-sm theme-muted leading-relaxed">
+                  {cert.title}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* --- ARCADE BANNER --- */}
       <section className="px-4 sm:px-8 max-w-7xl mx-auto py-8">
         <motion.button
@@ -590,7 +690,7 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
           <div className="lg:col-span-6 space-y-5">
             <div>
               <span className="font-mono text-xs uppercase tracking-widest theme-accent">
-                04 — Connect
+                05 — Connect
               </span>
               <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mt-1.5">
                 Let&apos;s work{' '}

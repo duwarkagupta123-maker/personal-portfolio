@@ -267,3 +267,57 @@ export const GAMES_I_PLAY = [
     note: 'Automated redstone contraptions, clean architecture, and late-night world building.',
   },
 ];
+
+export const HACKATHONS = [
+  {
+    index: '01',
+    title: 'Hack Helix',
+    organizer: 'Thapar University',
+    tag: 'Inter-University Hackathon',
+    description: 'Rapid product ideation, full-stack prototyping, and live technical pitching under tight hackathon deadlines.',
+  },
+  {
+    index: '02',
+    title: 'FINVASIA Hackathon',
+    organizer: 'Chitkara University',
+    tag: 'Fintech & Engineering',
+    description: 'Built and presented fintech-focused prototypes with clean architecture, interactive UI, and real-world utility.',
+  },
+  {
+    index: '03',
+    title: 'SIH Internal 2026',
+    organizer: 'Chitkara University',
+    tag: 'Smart India Hackathon',
+    description: 'Engineered scalable problem-statement solutions during the Smart India Hackathon internal selection round.',
+  },
+  {
+    index: '04',
+    title: "The Builder's Theory",
+    organizer: 'Chitkara University',
+    tag: 'Product & Build Sprint',
+    description: 'Focused on end-to-end product thinking, fast iteration, and shipping functional web experiences.',
+  },
+];
+
+export const CERTIFICATIONS = [
+  {
+    issuer: 'Microsoft',
+    badge: 'AZ-900 · AI-900',
+    title: 'Azure Fundamentals & Azure AI Fundamentals',
+  },
+  {
+    issuer: 'DeepLearning.AI',
+    badge: 'AI Specialization',
+    title: 'AI and Disaster Management',
+  },
+  {
+    issuer: 'Cisco',
+    badge: 'AI Track',
+    title: 'Apply AI: Analyze Customer Reviews & Introduction to Modern AI',
+  },
+  {
+    issuer: 'BID (×5)',
+    badge: 'Risk & Climate',
+    title: 'Natural Disaster Risk, Qualitative & Quantitative Analysis, Climate Change Risk Assessment',
+  },
+];
