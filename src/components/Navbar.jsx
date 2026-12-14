@@ -13,8 +13,8 @@ export default function Navbar({ page, darkMode, soundOn, onToggleSound, onToggl
     { id: 'about', label: 'About' },
     { id: 'projects', label: 'Projects' },
     { id: 'skills', label: 'Skills' },
-    { id: 'resume', label: 'Resume' },
     { id: 'contact', label: 'Contact' },
+    { id: 'resume', label: 'Resume' },
   ];
 
   return (
