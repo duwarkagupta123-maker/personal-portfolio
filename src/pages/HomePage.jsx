@@ -580,16 +580,16 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
           </button>
         </div>
 
-        {/* Hackathons 2x2 Grid */}
+        {/* Hackathons 3x2 Grid */}
         <div className="mb-8">
           <div className="flex items-center gap-2 mb-4">
             <Trophy className="w-4 h-4 text-[#0145F2] dark:text-[#60A5FA]" />
             <h3 className="font-mono text-xs uppercase tracking-widest text-slate-700 dark:text-slate-300">
-              Hackathons (4 Competitions — Thapar &amp; Chitkara)
+              Hackathons &amp; Challenges (6 Competitions — Thapar &amp; Chitkara)
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {HACKATHONS.map((hack, i) => (
               <motion.div
                 key={hack.title}
@@ -597,14 +597,14 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 whileHover={{ y: -4 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: i * 0.06, ease: EASE_EXPO }}
+                transition={{ duration: 0.5, delay: i * 0.05, ease: EASE_EXPO }}
                 className="theme-card rounded-2xl p-6 hover:border-[var(--accent)] transition-colors space-y-2.5"
               >
-                <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono text-xs text-[#4F46E5] dark:text-[#818CF8]">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] text-[#4F46E5] dark:text-[#818CF8] truncate">
                     {hack.index} // {hack.organizer}
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-[#0145F2]/10 text-[#0145F2] dark:bg-[#3B82F6]/15 dark:text-[#60A5FA]">
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-[#0145F2]/10 text-[#0145F2] dark:bg-[#3B82F6]/15 dark:text-[#60A5FA] shrink-0">
                     {hack.tag}
                   </span>
                 </div>
@@ -628,7 +628,7 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {CERTIFICATIONS.map((cert, i) => (
               <motion.div
                 key={cert.issuer}
@@ -639,17 +639,31 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
                 transition={{ duration: 0.45, delay: i * 0.05, ease: EASE_EXPO }}
                 className="theme-card rounded-2xl p-5 hover:border-[var(--accent)] transition-colors flex flex-col justify-between gap-3"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-display text-base font-bold text-[#0145F2] dark:text-[#60A5FA]">
-                    {cert.issuer}
-                  </span>
-                  <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border border-slate-300/60 dark:border-slate-700 theme-muted">
-                    {cert.badge}
-                  </span>
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-display text-base font-bold text-[#0145F2] dark:text-[#60A5FA]">
+                      {cert.issuer}
+                    </span>
+                    <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border border-slate-300/60 dark:border-slate-700 theme-muted shrink-0">
+                      {cert.badge}
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-sm theme-muted leading-relaxed">
+                    {cert.title}
+                  </p>
                 </div>
-                <p className="text-xs sm:text-sm theme-muted leading-relaxed">
-                  {cert.title}
-                </p>
+
+                {cert.verifyUrl && (
+                  <a
+                    href={cert.verifyUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 font-mono text-[11px] text-[#0145F2] dark:text-[#60A5FA] hover:underline pt-1"
+                  >
+                    <span>{cert.verifyLabel}</span>
+                    <ArrowUpRight className="w-3 h-3" />
+                  </a>
+                )}
               </motion.div>
             ))}
           </div>

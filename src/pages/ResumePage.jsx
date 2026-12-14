@@ -219,7 +219,7 @@ export default function ResumePage({ onBackToPortfolio }) {
               <p className="font-bold text-[#0F172A] mb-1">
                 Hackathons{' '}
                 <span className="font-normal text-[12px] text-[#475569]">
-                  (4 competitions — Thapar University &amp; Chitkara University)
+                  (6 competitions — Thapar University &amp; Chitkara University)
                 </span>
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-0.5 pl-1">
@@ -228,11 +228,19 @@ export default function ResumePage({ onBackToPortfolio }) {
                   <span className="text-[#334155]">— Thapar University</span>
                 </div>
                 <div className="flex items-baseline gap-2">
+                  <span className="font-semibold text-[#0145F2] min-w-[140px]">Eclipse 6.0</span>
+                  <span className="text-[#334155]">— Thapar University</span>
+                </div>
+                <div className="flex items-baseline gap-2">
                   <span className="font-semibold text-[#0145F2] min-w-[140px]">FINVASIA Hackathon</span>
                   <span className="text-[#334155]">— Chitkara University</span>
                 </div>
                 <div className="flex items-baseline gap-2">
                   <span className="font-semibold text-[#0145F2] min-w-[140px]">SIH Internal 2026</span>
+                  <span className="text-[#334155]">— Chitkara University</span>
+                </div>
+                <div className="flex items-baseline gap-2">
+                  <span className="font-semibold text-[#0145F2] min-w-[140px]">Neuracode 2.0</span>
                   <span className="text-[#334155]">— Chitkara University</span>
                 </div>
                 <div className="flex items-baseline gap-2">
