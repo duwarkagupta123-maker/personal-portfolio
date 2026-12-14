@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowUpRight, Award, Code2, Copy, FileText, Gamepad2, Github, Instagram, Layers, Mail, Sparkles, Terminal, Trophy } from 'lucide-react';
+import { ArrowUpRight, Award, Code2, Copy, FileText, Gamepad2, Github, Instagram, Layers, Linkedin, Mail, Sparkles, Terminal, Trophy } from 'lucide-react';
 import {
   CERTIFICATIONS,
   CONTACT_EMAIL,
@@ -11,6 +11,8 @@ import {
   INSTAGRAM_USERNAME,
   LEETCODE_URL,
   LEETCODE_USERNAME,
+  LINKEDIN_URL,
+  LINKEDIN_USERNAME,
   SKILL_GROUPS,
   TECH_MARQUEE,
 } from '../data/portfolioData';
@@ -772,6 +774,26 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
                 onClick={() => copyText(GITHUB_URL, 'GitHub URL')}
                 className="p-1.5 rounded-lg hover:bg-[var(--accent-soft)] theme-muted hover:text-[var(--accent)] transition shrink-0"
                 title="Copy GitHub URL"
+              >
+                <Copy className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between p-4 rounded-2xl border theme-border hover:border-[var(--accent)] transition">
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2.5 hover:underline truncate"
+              >
+                <Linkedin className="w-4 h-4 theme-accent shrink-0" />
+                <span className="truncate">linkedin.com/in/{LINKEDIN_USERNAME}</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => copyText(LINKEDIN_URL, 'LinkedIn URL')}
+                className="p-1.5 rounded-lg hover:bg-[var(--accent-soft)] theme-muted hover:text-[var(--accent)] transition shrink-0"
+                title="Copy LinkedIn URL"
               >
                 <Copy className="w-3.5 h-3.5" />
               </button>

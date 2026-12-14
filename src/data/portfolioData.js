@@ -4,6 +4,8 @@ export const LEETCODE_USERNAME = 'duwarkagupta';
 export const LEETCODE_URL = `https://leetcode.com/u/${LEETCODE_USERNAME}/`;
 export const INSTAGRAM_USERNAME = 'luckygupta._.09';
 export const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_USERNAME}/`;
+export const LINKEDIN_USERNAME = 'duwarka-gupta-42b620396';
+export const LINKEDIN_URL = `https://www.linkedin.com/in/${LINKEDIN_USERNAME}/`;
 export const CONTACT_EMAIL = 'duwarkagupta123@gmail.com';
 
 export const CURATED_REPOS = [

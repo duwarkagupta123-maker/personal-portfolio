@@ -6,6 +6,8 @@ import {
   GITHUB_USERNAME,
   LEETCODE_URL,
   LEETCODE_USERNAME,
+  LINKEDIN_URL,
+  LINKEDIN_USERNAME,
 } from '../data/portfolioData';
 import { EASE_EXPO, Magnetic } from '../components/MotionPrimitives';
 
@@ -115,6 +117,10 @@ export default function ResumePage({ onBackToPortfolio }) {
             <span className="text-slate-400">|</span>
             <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="hover:text-[#0145F2] underline-offset-2 hover:underline">
               github.com/{GITHUB_USERNAME}
+            </a>
+            <span className="text-slate-400">|</span>
+            <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className="hover:text-[#0145F2] underline-offset-2 hover:underline">
+              linkedin.com/in/{LINKEDIN_USERNAME}
             </a>
             <span className="text-slate-400">|</span>
             <a href={LEETCODE_URL} target="_blank" rel="noreferrer" className="hover:text-[#0145F2] underline-offset-2 hover:underline">
