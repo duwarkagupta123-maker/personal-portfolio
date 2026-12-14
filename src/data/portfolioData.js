@@ -43,6 +43,7 @@ export const CURATED_REPOS = [
     category: 'Frontend',
     tags: ['HTML5', 'CSS3', 'JavaScript', 'Auth'],
     html_url: `${GITHUB_URL}/project-margway`,
+    liveUrl: 'https://project-margway.vercel.app',
     image: './project2.png',
   },
   {
@@ -62,6 +63,7 @@ export const CURATED_REPOS = [
     category: 'Full-Stack',
     tags: ['Java', 'OOPS', 'Judge System'],
     html_url: `${GITHUB_URL}/CodeKaro`,
+    liveUrl: 'https://oops-judge.vercel.app',
     image: './project3.png',
   },
   {
@@ -81,6 +83,7 @@ export const CURATED_REPOS = [
     category: 'JavaScript',
     tags: ['JavaScript', 'Monitoring', 'UI'],
     html_url: `${GITHUB_URL}/veda-vigil`,
+    liveUrl: 'https://veda-vigil.vercel.app',
     image: './project1.png',
   },
   {
@@ -119,6 +122,7 @@ export const CURATED_REPOS = [
     category: 'Python',
     tags: ['Python', 'Streamlit', 'Tooling'],
     html_url: `${GITHUB_URL}/calculator-with-python`,
+    liveUrl: 'https://calculatorviapython.streamlit.app',
     image: './project3.png',
   },
   {
@@ -157,6 +161,7 @@ export const CURATED_REPOS = [
     category: 'Full-Stack',
     tags: ['JavaScript', 'AgriTech', 'Web'],
     html_url: `${GITHUB_URL}/FarmSphere`,
+    liveUrl: 'https://farm-sphere-theta.vercel.app',
     image: './project2.png',
   },
 ];

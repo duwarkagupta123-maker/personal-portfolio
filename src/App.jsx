@@ -178,6 +178,7 @@ export default function App() {
               stargazers_count: match.stargazers_count ?? item.stargazers_count,
               description: (match.description || item.description).replace(/\*\*/g, ''),
               language: match.language || item.language,
+              liveUrl: match.homepage || item.liveUrl,
             };
           })
         );

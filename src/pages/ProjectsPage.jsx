@@ -166,6 +166,18 @@ export default function ProjectsPage({ repos, onBackToPortfolio }) {
                       <p className="text-sm theme-muted mt-2 leading-relaxed">
                         {repo.description}
                       </p>
+                      {repo.liveUrl && (
+                        <a
+                          href={repo.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex items-center gap-1.5 mt-2 font-mono text-xs text-emerald-600 dark:text-emerald-400 hover:underline"
+                        >
+                          <span>Live: {repo.liveUrl.replace(/^https?:\/\//, '')}</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      )}
                     </div>
 
                     {repo.highlights && (
@@ -281,16 +293,29 @@ export default function ProjectsPage({ repos, onBackToPortfolio }) {
                     ))}
                   </div>
 
-                  <a
-                    href={selectedRepo.html_url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="px-5 py-2.5 rounded-full bg-[#6366F1] hover:bg-[#4F46E5] text-white text-xs font-mono font-semibold flex items-center gap-2 transition"
-                  >
-                    <Github className="w-4 h-4" />
-                    <span>Open on GitHub</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </a>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    {selectedRepo.liveUrl && (
+                      <a
+                        href={selectedRepo.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-mono font-semibold flex items-center gap-2 transition"
+                      >
+                        <span>Live Demo</span>
+                        <ArrowUpRight className="w-4 h-4" />
+                      </a>
+                    )}
+                    <a
+                      href={selectedRepo.html_url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="px-5 py-2.5 rounded-full theme-accent-bg text-xs font-mono font-semibold flex items-center gap-2 transition"
+                    >
+                      <Github className="w-4 h-4" />
+                      <span>Open on GitHub</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  </div>
                 </div>
               </div>
             </motion.div>

@@ -407,26 +407,24 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           <AnimatePresence mode="popLayout">
             {filteredRepos.slice(0, 4).map((repo, idx) => (
-              <motion.a
+              <motion.div
                 layout
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.32, delay: idx * 0.03, ease: EASE_EXPO }}
                 key={repo.name}
-                href={repo.html_url}
-                target="_blank"
-                rel="noreferrer"
+                onClick={() => window.open(repo.liveUrl || repo.html_url, '_blank', 'noopener,noreferrer')}
                 data-cursor="OPEN"
-                className="group theme-card rounded-2xl overflow-hidden flex flex-col justify-between hover:border-[var(--accent)] transition-colors"
+                className="group theme-card rounded-2xl overflow-hidden flex flex-col justify-between hover:border-[var(--accent)] transition-colors cursor-pointer"
               >
                 <div>
                   <div className="h-44 overflow-hidden relative border-b theme-border bg-[#0B1120] group-hover:brightness-110 transition">
                     <ProjectPreview name={repo.name} />
                   </div>
 
-                  <div className="p-5">
-                    <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <div className="p-5 space-y-2">
+                    <div className="flex items-center justify-between gap-2">
                       <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white group-hover:text-[var(--accent)] transition-colors">
                         {repo.title}
                       </h3>
@@ -435,20 +433,44 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
                     <p className="text-xs theme-muted leading-relaxed line-clamp-3">
                       {repo.description}
                     </p>
+                    {repo.liveUrl && (
+                      <a
+                        href={repo.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1 font-mono text-[11px] text-emerald-600 dark:text-emerald-400 hover:underline pt-0.5"
+                      >
+                        <span>Live: {repo.liveUrl.replace(/^https?:\/\//, '')}</span>
+                        <ArrowUpRight className="w-3 h-3" />
+                      </a>
+                    )}
                   </div>
                 </div>
 
-                <div className="px-5 pb-5 flex flex-wrap gap-1.5">
-                  {repo.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2 py-0.5 rounded-md text-[10px] font-mono theme-accent-soft"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                <div className="px-5 pb-5 flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap gap-1.5">
+                    {repo.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2 py-0.5 rounded-md text-[10px] font-mono theme-accent-soft"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <a
+                    href={repo.html_url}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="theme-muted hover:text-[var(--accent)] transition shrink-0"
+                    title="View GitHub Source"
+                  >
+                    <Github className="w-3.5 h-3.5" />
+                  </a>
                 </div>
-              </motion.a>
+              </motion.div>
             ))}
           </AnimatePresence>
         </div>
