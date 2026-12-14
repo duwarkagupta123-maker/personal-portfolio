@@ -13,6 +13,7 @@ export default function Navbar({ page, darkMode, soundOn, onToggleSound, onToggl
     { id: 'about', label: 'About' },
     { id: 'projects', label: 'Projects' },
     { id: 'skills', label: 'Skills' },
+    { id: 'resume', label: 'Resume' },
     { id: 'contact', label: 'Contact' },
   ];
 
@@ -56,7 +57,8 @@ export default function Navbar({ page, darkMode, soundOn, onToggleSound, onToggl
         >
           {navLinks.map((link) => {
             const isProjects = link.id === 'projects';
-            const isActive = isProjects && page === 'projects';
+            const isResume = link.id === 'resume';
+            const isActive = (isProjects && page === 'projects') || (isResume && page === 'resume');
             const isHovered = hoveredNav === link.id;
             return (
               <button
@@ -64,7 +66,9 @@ export default function Navbar({ page, darkMode, soundOn, onToggleSound, onToggl
                 onMouseEnter={() => setHoveredNav(link.id)}
                 onClick={() => {
                   playUiClick(soundOn);
-                  isProjects ? onNavigate('projects') : onNavigate('portfolio', link.id);
+                  if (isProjects) onNavigate('projects');
+                  else if (isResume) onNavigate('resume');
+                  else onNavigate('portfolio', link.id);
                 }}
                 style={isActive ? { backgroundColor: 'var(--accent)', color: 'var(--accent-contrast)' } : undefined}
                 className={`relative px-2.5 lg:px-3.5 py-1.5 rounded-full transition whitespace-nowrap ${isActive
@@ -174,14 +178,17 @@ export default function Navbar({ page, darkMode, soundOn, onToggleSound, onToggl
           >
             {navLinks.map((link) => {
               const isProjects = link.id === 'projects';
-              const isActive = isProjects && page === 'projects';
+              const isResume = link.id === 'resume';
+              const isActive = (isProjects && page === 'projects') || (isResume && page === 'resume');
               return (
                 <button
                   key={link.id}
                   onClick={() => {
                     playUiClick(soundOn);
                     setMobileOpen(false);
-                    isProjects ? onNavigate('projects') : onNavigate('portfolio', link.id);
+                    if (isProjects) onNavigate('projects');
+                    else if (isResume) onNavigate('resume');
+                    else onNavigate('portfolio', link.id);
                   }}
                   style={isActive ? { backgroundColor: 'var(--accent)', color: 'var(--accent-contrast)' } : undefined}
                   className={`py-3 px-4 rounded-2xl border theme-border text-left transition ${

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowUpRight, Code2, Copy, Gamepad2, Github, Instagram, Layers, Mail, Sparkles, Terminal } from 'lucide-react';
+import { ArrowUpRight, Code2, Copy, FileText, Gamepad2, Github, Instagram, Layers, Mail, Sparkles, Terminal } from 'lucide-react';
 import {
   CONTACT_EMAIL,
   GITHUB_URL,
@@ -163,6 +163,14 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
                   <span>Games &amp; Arcade</span>
                 </button>
               </Magnetic>
+
+              <button
+                onClick={() => onNavigate('resume')}
+                className="px-5 py-3 rounded-full border theme-border hover:border-[var(--accent)] text-sm font-medium transition flex items-center gap-2"
+              >
+                <FileText className="w-4 h-4 theme-accent" />
+                <span>Resume</span>
+              </button>
 
               <a
                 href={GITHUB_URL}

@@ -19,6 +19,7 @@ export default function CommandPalette({ open, onClose, onNavigate, onToggleThem
     { label: 'Go to Home', tag: 'Section', run: () => onNavigate('portfolio', 'home') },
     { label: 'About & Highlights', tag: 'Section', run: () => onNavigate('portfolio', 'about') },
     { label: 'All Projects & Case Studies', tag: 'Page', run: () => onNavigate('projects') },
+    { label: 'View / Download Resume (PDF)', tag: 'Page', run: () => onNavigate('resume') },
     { label: 'Technical Skills', tag: 'Section', run: () => onNavigate('portfolio', 'skills') },
     { label: 'Contact & Inquiries', tag: 'Section', run: () => onNavigate('portfolio', 'contact') },
     { label: 'Open Games & Play Zone', tag: 'Arcade', run: () => onNavigate('arcade') },

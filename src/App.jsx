@@ -14,9 +14,10 @@ import {
 import HomePage from './pages/HomePage';
 import ProjectsPage from './pages/ProjectsPage';
 import GamesPage from './pages/GamesPage';
+import ResumePage from './pages/ResumePage';
 import NotFoundPage from './pages/NotFoundPage';
 
-const VALID_HASHES = new Set(['', '#home', '#about', '#projects', '#skills', '#contact', '#arcade']);
+const VALID_HASHES = new Set(['', '#home', '#about', '#projects', '#skills', '#contact', '#arcade', '#resume']);
 
 function getInitialPage() {
   const { pathname, hash } = window.location;
@@ -24,6 +25,7 @@ function getInitialPage() {
   if (!isRootPath || !VALID_HASHES.has(hash)) return 'not-found';
   if (hash === '#arcade') return 'arcade';
   if (hash === '#projects') return 'projects';
+  if (hash === '#resume') return 'resume';
   return 'portfolio';
 }
 
@@ -249,6 +251,11 @@ export default function App() {
       setPage('projects');
       window.history.replaceState(null, '', '/#projects');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (targetPage === 'resume') {
+      pendingSectionRef.current = null;
+      setPage('resume');
+      window.history.replaceState(null, '', '/#resume');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       window.history.replaceState(null, '', sectionId ? `/#${sectionId}` : '/');
       if (page === 'portfolio') {
@@ -305,6 +312,11 @@ export default function App() {
           <ProjectsPage
             key="projects"
             repos={repos}
+            onBackToPortfolio={() => navigateTo('portfolio', 'home')}
+          />
+        ) : page === 'resume' ? (
+          <ResumePage
+            key="resume"
             onBackToPortfolio={() => navigateTo('portfolio', 'home')}
           />
         ) : page === 'arcade' ? (
@@ -370,6 +382,9 @@ export default function App() {
               <Instagram className="w-3.5 h-3.5" />
               <span>Instagram</span>
             </a>
+            <button onClick={() => navigateTo('resume')} className="hover:text-[#6366F1] transition">
+              Resume
+            </button>
             <button onClick={() => navigateTo('arcade')} className="hover:text-[#6366F1] transition">
               Arcade
             </button>

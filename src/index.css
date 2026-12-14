@@ -172,3 +172,93 @@
   padding: 2px 7px;
   border-radius: 5px;
 }
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 9mm 12mm;
+  }
+
+  html,
+  body {
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .min-h-screen {
+    min-height: 0 !important;
+  }
+
+  header:not(.resume-header),
+  footer,
+  canvas,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  .resume-sheet {
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    font-size: 9.2pt !important;
+    line-height: 1.32 !important;
+  }
+
+  .resume-sheet .resume-header {
+    padding-bottom: 7px !important;
+    margin-bottom: 9px !important;
+  }
+
+  .resume-sheet .resume-header h1 {
+    font-size: 19pt !important;
+    line-height: 1.1 !important;
+  }
+
+  .resume-sheet .resume-header p,
+  .resume-sheet .resume-header div {
+    font-size: 8.8pt !important;
+    margin-top: 2px !important;
+  }
+
+  .resume-sheet section {
+    margin-bottom: 8px !important;
+  }
+
+  .resume-sheet section:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .resume-sheet h2 {
+    font-size: 8.8pt !important;
+    padding-bottom: 2px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .resume-sheet h3,
+  .resume-sheet p,
+  .resume-sheet li,
+  .resume-sheet a,
+  .resume-sheet span {
+    font-size: 9pt !important;
+    line-height: 1.32 !important;
+  }
+
+  .resume-sheet .resume-projects > .resume-project-item + .resume-project-item {
+    margin-top: 6px !important;
+  }
+
+  .resume-sheet ul {
+    margin-top: 2px !important;
+  }
+
+  .resume-sheet ul > li + li {
+    margin-top: 1px !important;
+  }
+}
