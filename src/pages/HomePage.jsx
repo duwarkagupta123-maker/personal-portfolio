@@ -20,8 +20,18 @@ import DeveloperJourney from '../components/DeveloperJourney';
 const CATEGORIES = ['All', 'JavaScript', 'Frontend', 'Full-Stack', 'Python', 'Hackathon'];
 
 const PHOTOS = [
-  { id: 'dev', label: 'Build Mode', src: './profile-dev.jpg', caption: 'STUDIO // BUILD LEARN GROW' },
-  { id: 'casual', label: 'Off-Duty', src: './photo-casual.jpg', caption: 'OFF-THE-CLOCK' },
+  {
+    id: 'dev',
+    label: 'Build Mode',
+    src: import.meta.env.VITE_PHOTO_DEV || './profile-dev.jpg',
+    caption: 'STUDIO // BUILD LEARN GROW',
+  },
+  {
+    id: 'casual',
+    label: 'Off-Duty',
+    src: import.meta.env.VITE_PHOTO_CASUAL || './photo-casual.jpg',
+    caption: 'OFF-THE-CLOCK',
+  },
 ];
 
 export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
@@ -216,21 +226,31 @@ export default function HomePage({ repos, ghStats, onNavigate, onShowToast }) {
               transition={{ duration: 0.75, delay: 0.2, ease: EASE_EXPO }}
               className="theme-card rounded-3xl p-4 space-y-3 shadow-xl"
             >
-              <div className="relative overflow-hidden rounded-2xl aspect-[4/4.1] bg-[#0B1120]">
+              <div
+                onContextMenu={(e) => e.preventDefault()}
+                className="relative overflow-hidden rounded-2xl aspect-[4/4.1] bg-[#0B1120] select-none"
+              >
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={PHOTOS[activePhoto].id}
-                    style={{ y: imageY, scale: imageScale }}
+                    style={{ y: imageY, scale: imageScale, WebkitTouchCallout: 'none' }}
                     initial={{ opacity: 0.35, scale: 1.03 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0.35 }}
                     transition={{ duration: 0.32, ease: EASE_EXPO }}
                     src={PHOTOS[activePhoto].src}
                     alt={`Duwarka Gupta - ${PHOTOS[activePhoto].label}`}
-                    className="w-full h-full object-cover object-top"
+                    draggable={false}
+                    className="w-full h-full object-cover object-top pointer-events-none select-none"
                   />
                 </AnimatePresence>
-                <div className="absolute inset-x-0 bottom-0 p-4 bg-[#0B1120]/85 border-t border-[#1E293B] text-white flex items-center justify-between font-mono text-[11px]">
+                {/* Transparent anti-save / anti-drag overlay */}
+                <div
+                  onContextMenu={(e) => e.preventDefault()}
+                  className="absolute inset-0 z-10"
+                  aria-hidden="true"
+                />
+                <div className="absolute inset-x-0 bottom-0 z-20 p-4 bg-[#0B1120]/85 border-t border-[#1E293B] text-white flex items-center justify-between font-mono text-[11px]">
                   <span>DUWARKA GUPTA</span>
                   <span className="text-[#818CF8]">{PHOTOS[activePhoto].caption}</span>
                 </div>

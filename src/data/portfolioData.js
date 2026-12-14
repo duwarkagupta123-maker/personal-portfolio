@@ -25,7 +25,6 @@ export const CURATED_REPOS = [
     tags: ['React', 'Tailwind', 'Express', 'Puppeteer'],
     html_url: `${GITHUB_URL}/ChalkPlus`,
     liveUrl: 'https://chalkplus.vercel.app',
-    image: './project1.png',
   },
   {
     id: '02',
@@ -45,7 +44,6 @@ export const CURATED_REPOS = [
     tags: ['Java', 'OOPS', 'Judge System'],
     html_url: `${GITHUB_URL}/CodeKaro`,
     liveUrl: 'https://oops-judge.vercel.app',
-    image: './project3.png',
   },
   {
     id: '03',
@@ -65,7 +63,6 @@ export const CURATED_REPOS = [
     tags: ['HTML5', 'CSS3', 'JavaScript', 'Auth'],
     html_url: `${GITHUB_URL}/project-margway`,
     liveUrl: 'https://project-margway.vercel.app',
-    image: './project2.png',
   },
   {
     id: '04',
@@ -84,7 +81,6 @@ export const CURATED_REPOS = [
     category: 'JavaScript',
     tags: ['JavaScript', 'Simulation', 'Web App'],
     html_url: `${GITHUB_URL}/Risk-Umbrella`,
-    image: './project1.png',
   },
   {
     id: '05',
@@ -104,7 +100,6 @@ export const CURATED_REPOS = [
     tags: ['JavaScript', 'Monitoring', 'UI'],
     html_url: `${GITHUB_URL}/veda-vigil`,
     liveUrl: 'https://veda-vigil.vercel.app',
-    image: './project1.png',
   },
   {
     id: '05',
@@ -123,7 +118,6 @@ export const CURATED_REPOS = [
     category: 'Hackathon',
     tags: ['FinTech', 'Hackathon', 'JavaScript'],
     html_url: `${GITHUB_URL}/finvasia-hackathon`,
-    image: './project2.png',
   },
   {
     id: '06',
@@ -143,7 +137,6 @@ export const CURATED_REPOS = [
     tags: ['Python', 'Streamlit', 'Tooling'],
     html_url: `${GITHUB_URL}/calculator-with-python`,
     liveUrl: 'https://calculatorviapython.streamlit.app',
-    image: './project3.png',
   },
   {
     id: '07',
@@ -162,7 +155,6 @@ export const CURATED_REPOS = [
     category: 'Frontend',
     tags: ['UI/UX', 'JavaScript', 'Grid'],
     html_url: `${GITHUB_URL}/Movie-website-ui`,
-    image: './project1.png',
   },
   {
     id: '08',
@@ -182,7 +174,6 @@ export const CURATED_REPOS = [
     tags: ['JavaScript', 'AgriTech', 'Web'],
     html_url: `${GITHUB_URL}/FarmSphere`,
     liveUrl: 'https://farm-sphere-theta.vercel.app',
-    image: './project2.png',
   },
 ];
 
