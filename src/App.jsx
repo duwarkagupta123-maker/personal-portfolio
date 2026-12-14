@@ -165,12 +165,12 @@ export default function App() {
       })
       .catch(() => {});
 
-    fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=15`)
+    fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=30`)
       .then((r) => (r.ok ? r.json() : null))
       .then((liveRepos) => {
         if (!Array.isArray(liveRepos)) return;
-        setRepos((prev) =>
-          prev.map((item) => {
+        setRepos((prev) => {
+          const updated = prev.map((item) => {
             const match = liveRepos.find((lr) => lr.name.toLowerCase() === item.name.toLowerCase());
             if (!match) return item;
             return {
@@ -180,8 +180,35 @@ export default function App() {
               language: match.language || item.language,
               liveUrl: match.homepage || item.liveUrl,
             };
-          })
-        );
+          });
+
+          // Automatically append any newly pushed public repos (excluding personal-portfolio itself)
+          const knownNames = new Set(updated.map((u) => u.name.toLowerCase()));
+          const newOnes = liveRepos
+            .filter(
+              (lr) =>
+                !lr.private &&
+                lr.name.toLowerCase() !== 'personal-portfolio' &&
+                !knownNames.has(lr.name.toLowerCase()) &&
+                lr.description
+            )
+            .map((lr, idx) => ({
+              id: String(updated.length + idx + 1).padStart(2, '0'),
+              name: lr.name,
+              title: lr.name.replace(/[-_]/g, ' '),
+              year: (lr.pushed_at || '2026').slice(0, 4),
+              tagline: `${lr.language || 'Web'} Repository`,
+              description: lr.description.replace(/\*\*/g, ''),
+              language: lr.language || 'Code',
+              category: lr.language === 'Python' ? 'Python' : 'JavaScript',
+              tags: [lr.language || 'GitHub', 'Open Source'],
+              html_url: lr.html_url,
+              liveUrl: lr.homepage || undefined,
+              stargazers_count: lr.stargazers_count ?? 0,
+            }));
+
+          return [...updated, ...newOnes];
+        });
       })
       .catch(() => {});
   }, []);

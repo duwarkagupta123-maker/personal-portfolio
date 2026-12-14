@@ -9,6 +9,26 @@ export const CONTACT_EMAIL = 'duwarkagupta123@gmail.com';
 export const CURATED_REPOS = [
   {
     id: '01',
+    name: 'ChalkPlus',
+    title: 'ChalkPlus',
+    year: '2026',
+    tagline: 'Chitkara Chalkpad Alternative',
+    description:
+      'A lightning-fast, modern alternative to Chitkara University’s Chalkpad. Offers a seamless UI for students to track attendance, view timetables, and manage college data using React, Tailwind CSS, Express, and Puppeteer-powered data syncing.',
+    highlights: [
+      'Real-time attendance tracking & timetable viewer',
+      'Puppeteer-powered automated Chalkpad data syncing',
+      'Built with React, Tailwind CSS & Express backend',
+    ],
+    language: 'JavaScript',
+    category: 'Full-Stack',
+    tags: ['React', 'Tailwind', 'Express', 'Puppeteer'],
+    html_url: `${GITHUB_URL}/ChalkPlus`,
+    liveUrl: 'https://chalkplus.vercel.app',
+    image: './project1.png',
+  },
+  {
+    id: '02',
     name: 'Risk-Umbrella',
     title: 'Risk Umbrella',
     year: '2026',
@@ -25,26 +45,6 @@ export const CURATED_REPOS = [
     tags: ['JavaScript', 'Simulation', 'Web App'],
     html_url: `${GITHUB_URL}/Risk-Umbrella`,
     image: './project1.png',
-  },
-  {
-    id: '02',
-    name: 'project-margway',
-    title: 'Margway',
-    year: '2025',
-    tagline: 'Vehicle Rental & Booking Platform',
-    description:
-      'Responsive vehicle rental platform that makes browsing, booking, and managing vehicle rentals simple and convenient. Features vehicle listings, booking, authentication, and billing.',
-    highlights: [
-      'Searchable vehicle fleet & availability listings',
-      'User authentication & booking management',
-      'Automated rental billing & checkout flow',
-    ],
-    language: 'HTML / JS',
-    category: 'Frontend',
-    tags: ['HTML5', 'CSS3', 'JavaScript', 'Auth'],
-    html_url: `${GITHUB_URL}/project-margway`,
-    liveUrl: 'https://project-margway.vercel.app',
-    image: './project2.png',
   },
   {
     id: '03',
@@ -65,6 +65,26 @@ export const CURATED_REPOS = [
     html_url: `${GITHUB_URL}/CodeKaro`,
     liveUrl: 'https://oops-judge.vercel.app',
     image: './project3.png',
+  },
+  {
+    id: '04',
+    name: 'project-margway',
+    title: 'Margway',
+    year: '2025',
+    tagline: 'Vehicle Rental & Booking Platform',
+    description:
+      'Responsive vehicle rental platform that makes browsing, booking, and managing vehicle rentals simple and convenient. Features vehicle listings, booking, authentication, and billing.',
+    highlights: [
+      'Searchable vehicle fleet & availability listings',
+      'User authentication & booking management',
+      'Automated rental billing & checkout flow',
+    ],
+    language: 'HTML / JS',
+    category: 'Frontend',
+    tags: ['HTML5', 'CSS3', 'JavaScript', 'Auth'],
+    html_url: `${GITHUB_URL}/project-margway`,
+    liveUrl: 'https://project-margway.vercel.app',
+    image: './project2.png',
   },
   {
     id: '04',

@@ -1,5 +1,29 @@
 export default function ProjectPreview({ name }) {
   switch (name) {
+    case 'ChalkPlus':
+      return (
+        <div className="w-full h-full bg-[#0B1120] p-4 flex flex-col justify-between select-none">
+          <div className="flex items-center justify-between text-[10px] font-mono">
+            <span className="text-sky-400 font-semibold">CHALKPLUS // CHITKARA</span>
+            <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">Synced ✓</span>
+          </div>
+          <div className="grid grid-cols-2 gap-2 my-auto font-mono">
+            <div className="p-2.5 rounded-xl bg-[#131C31] border border-[#1E293B]">
+              <div className="text-[9px] text-slate-400">ATTENDANCE</div>
+              <div className="text-sm font-bold text-emerald-400 mt-0.5">92.4%</div>
+            </div>
+            <div className="p-2.5 rounded-xl bg-[#131C31] border border-[#1E293B]">
+              <div className="text-[9px] text-slate-400">NEXT CLASS</div>
+              <div className="text-xs font-bold text-white mt-1">DBMS · 11:00</div>
+            </div>
+          </div>
+          <div className="text-[9px] font-mono text-slate-400 flex justify-between">
+            <span>React + Express</span>
+            <span className="text-[#818CF8]">Puppeteer Sync</span>
+          </div>
+        </div>
+      );
+
     case 'Risk-Umbrella':
       return (
         <div className="w-full h-full bg-[#0B1120] p-4 flex flex-col justify-between select-none">
